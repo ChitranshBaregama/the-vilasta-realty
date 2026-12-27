@@ -1,6 +1,6 @@
 // The Vilasta Realty: behaviour for the public pages. Data and helpers are in data.js.
 const PHONE = '919636013978'; // Client to confirm this number is on WhatsApp.
-const CITIES = [['Ajmer', 'farm'], ['Jaipur', 'house'], ['Udaipur', 'villa'], ['Kota', 'flat2']];
+const CITIES = [['Ajmer', 'ajmer'], ['Jaipur', 'jaipur'], ['Udaipur', 'udaipur'], ['Kota', 'kota']];
 const PRICES = { Sale: [25 * L, 50 * L, CR, 2 * CR, 5 * CR, 10 * CR], Rent: [10000, 20000, 30000, 60000, 100000, 200000] };
 const PATHS = {
   flat: 'M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3', villa: 'M3 11l6-5 6 5v7H3zM15 12h6v6h-6M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1',
@@ -8,6 +8,7 @@ const PATHS = {
   plot: 'M3 8l9-4 9 4-9 4zM3 8v8l9 4 9-4V8M12 12v8', shop: 'M4 10v11h16V10M3 10l2-6h14l2 6zM9 21v-6h6v6',
   crop: 'M12 21V9M12 13c-4 0-6-2-6-5 4 0 6 2 6 5M12 9c0-3 1.500-5 4-6 1 3 0 6-4 6M12 17c4 0 6-2 6-5-4 0-6 2-6 5M3 21h18', office: 'M4 21V3h16v18M2 21h20M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-5h4v5', warehouse: 'M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10', hotel: 'M3 20V6M3 16h18v4M21 16v-3a3 3 0 0 0-3-3h-7v6M7 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
   menu: 'M4 7h16M4 12h16M4 17h16', share: 'M12 15V4M8 7l4-4 4 4M5 12v8h14v-8', chat: 'M4 20l1.300-4A8 8 0 1 1 8 18.700zM9 9c0 3 3 6 6 6', close: 'M6 6l12 12M18 6L6 18',
+  school: 'M2 9l10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6M22 9v6', hospital: 'M4 21V5h16v16M2 21h20M12 8v6M9 11h6M10 21v-4h4v4', train: 'M6 4h12v12H6zM6 10h12M9 13h.010M15 13h.010M8 16l-3 5M16 16l3 5',
   heart: 'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.700a4.500 4.500 0 0 1 8 2.700c0 6-8 11-8 11z', left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7',
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5', key: 'M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8M11 12l9-9M16 7l3 3', plus: 'M12 5v14M5 12h14', phone: 'M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z',
 };
@@ -16,6 +17,7 @@ const facts = x => [x.bhk && x.bhk + ' BHK', x.size].filter(Boolean).map(esc);
 const wa = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 const pageUrl = x => new URL('property.html?id=' + x.id, location.href).href;
 const params = new URLSearchParams(location.search);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function optionBar() {
   if (params.has('clean')) return;
   document.body.insertAdjacentHTML('beforeend', `<nav class="options" aria-label="Design themes"><span>${OPTIONS[option][0]}</span>${Object.entries(OPTIONS).map(([k, [n]]) => `<a href="?option=${k}" data-theme="${k}" title="${n}" aria-label="Theme ${k.toUpperCase()}, ${n}"${k === option ? ' aria-current="true"' : ''}>${k.toUpperCase()}</a>`).join('')}</nav>`);
@@ -61,7 +63,7 @@ function frame() {
 <nav class="main" aria-label="Main">${links}</nav><a class="call" href="tel:+${PHONE}">96360 13978</a><a class="btn" href="index.html?want=sell#enquire">List your property</a>
 <details class="menu"><summary aria-label="Menu">${icon('menu')}</summary><nav aria-label="Menu">${links}${TYPES.map(t => `<a class="sub" href="properties.html?type=${encodeURIComponent(t[0])}">${t[1]}</a>`).join('')}<a href="index.html?want=sell#enquire">List your property</a></nav></details></div></header>`);
   document.body.insertAdjacentHTML('beforeend', `<section class="con" id="contact"><div class="w"><div><h2>Talk to an advisor</h2><p style="margin-top:14px"><a href="tel:+${PHONE}">+91 96360 13978</a></p><p>thevilasta@gmail.com</p><p style="margin-top:14px"><a class="btn dk" style="font-size:16px" href="${wa('Hello, I have a question about a property.')}" target="_blank" rel="noopener">${icon('chat')}WhatsApp us</a></p></div><p><b>Ajmer</b><br>Plot No. 1, Abhiyanta Nagar, Chourasiyawas Road, Vaishali Nagar</p><p><b>Ahmedabad</b><br>2109-1, Gali No. 9, Navi Maholat, Panch Kuva</p></div></section>
-<footer><div class="w"><nav aria-label="Footer"><a href="index.html">Home</a><a href="properties.html">All properties</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="admin.html">Admin demo</a></nav><span>Design sample. All properties, prices and pictures are examples.</span></div></footer>
+<footer><div class="w"><nav aria-label="Footer"><a href="index.html">Home</a><a href="properties.html">All properties</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="credits.html">Photo credits</a><a href="admin.html">Admin demo</a></nav><span>Design sample. All properties, prices and pictures are examples.</span></div></footer>
 <nav class="dock" aria-label="Quick links"><a href="index.html"${cur('home')}>${icon('home')}Home</a><a href="properties.html?deal=Sale"${on('deal=Sale')}>${icon('search')}Buy</a><a href="properties.html?deal=Rent"${on('deal=Rent')}>${icon('key')}Rent</a><a href="index.html?want=sell#enquire">${icon('plus')}Sell</a><a href="tel:+${PHONE}">${icon('phone')}Call</a></nav>`);
   document.querySelector('.menu nav').onclick = e => { if (e.target.closest('a')) document.querySelector('.menu').open = false; };
 }
@@ -85,11 +87,13 @@ function home() {
     location.href = 'properties.html?' + q;
   };
   const light = d => { document.querySelector('.hero').classList.toggle('isday', d); $('bd').setAttribute('aria-pressed', d); $('be').setAttribute('aria-pressed', !d); };
-  $('bd').onclick = () => light(true); $('be').onclick = () => light(false);
-  if (option === 'd') light(true);
+  let dusk; const pickLight = d => { clearTimeout(dusk); light(d); };
+  $('bd').onclick = () => pickLight(true); $('be').onclick = () => pickLight(false);
+  // The page opens by day and turns to evening, except in the Daylight theme.
+  if (option === 'd') light(true); else if (!still) { light(true); dusk = setTimeout(() => light(false), 2200); }
 
   $('kinds').innerHTML = TYPES.map(([v, t, i]) => `<li><a href="properties.html?type=${encodeURIComponent(v)}">${icon(i)}${t}</a></li>`).join('');
-  $('cities').innerHTML = CITIES.map(([c, i]) => { const n = live().filter(x => x.city === c).length; return `<a href="properties.html?city=${c}"><img src="img/${i}.jpg" alt="" loading="lazy"><b>${c}</b><span>${n} sample ${n === 1 ? 'property' : 'properties'}</span></a>`; }).join('');
+  $('cities').innerHTML = CITIES.map(([c, i]) => { const n = live().filter(x => x.city === c).length; return `<a href="properties.html?city=${c}"><img src="${src(i)}" alt="" loading="lazy"><b>${c}</b><span>${n} sample ${n === 1 ? 'property' : 'properties'}</span></a>`; }).join('');
   const rail = (id, title, sub, href, list) => {
     if (!list.length) { $(id).remove(); return; }
     $(id).innerHTML = `<div class="top"><div><h2>${title}</h2><p>${sub}</p></div><a href="${href}">See all</a><div class="arr"><button type="button" aria-label="Previous: ${title}">${icon('left')}</button><button type="button" aria-label="Next: ${title}">${icon('right')}</button></div></div><div class="rail">${list.map(card).join('')}</div>`;
@@ -99,11 +103,12 @@ function home() {
     r.onscroll = sync; new ResizeObserver(sync).observe(r); sync();
   };
   const all = live().sort(newest);
-  rail('featured', 'Featured properties', 'Chosen by our team', 'properties.html?sort=featured', all.filter(x => x.featured));
-  rail('fresh', 'Newly added', 'The latest homes, land and commercial property', 'properties.html?sort=new', all.slice(0, 6));
+  rail('featured', 'Featured properties', 'Chosen by our team', 'properties.html?sort=featured', all.filter(x => x.featured).sort((a, b) => (groupOf(b.type) === 'Homes') - (groupOf(a.type) === 'Homes')));
+  rail('fresh', 'Newly added', 'The latest homes, land and commercial property', 'properties.html?sort=new', all.filter(x => !x.featured).slice(0, 6));
   rail('land', 'Land and farmhouses', 'Agricultural land, farmhouses and plots', 'properties.html?type=Land', all.filter(x => groupOf(x.type) === 'Land'));
   rail('rent', 'Properties for rent', 'Homes, shops, offices and warehouses', 'properties.html?deal=Rent', all.filter(x => x.deal === 'Rent'));
   rail('commercial', 'Commercial property', 'Shops, offices, warehouses and hotels', 'properties.html?type=Commercial', all.filter(x => groupOf(x.type) === 'Commercial'));
+  showMap($('homemap'), all);
   $('enquire').querySelector('.p').insertAdjacentHTML('beforeend', enquiry(params.get('want') === 'sell' ? 'Sell my property' : 'Buy a property'));
 }
 
@@ -127,8 +132,12 @@ function list() {
     const n = more.filter(i => v[i]).length; $('more').textContent = n ? `More filters, ${n} on` : 'More filters';
     $('grid').innerHTML = found.map(card).join('') || '<div class="none"><h2>No match for this search yet</h2><p>Clear the filters, or call us and tell us what you need.</p><button type="button" class="btn dk" data-clear>Clear filters</button></div>';
     const q = new URLSearchParams(ids.filter(i => v[i]).map(i => [i, v[i]])); q.set('sort', $('sort').value); q.set('option', option);
+    if (asMap) q.set('view', 'map'); $('grid').hidden = asMap; $('listmap').hidden = !asMap; if (asMap) showMap($('listmap'), found);
     try { history.replaceState(null, '', '?' + q); } catch { /* not allowed in some previews */ }
   };
+  let asMap = params.get('view') === 'map';
+  const mode = () => document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.view === 'map') === asMap));
+  document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { asMap = b.dataset.view === 'map'; mode(); draw(); }); mode();
   const clear = () => { ids.forEach(i => $(i).value = ''); $('fav').checked = false; budgets(); draw(); };
   ids.forEach(i => { if (i === 'min') budgets(); if (params.get(i)) $(i).value = params.get(i); if ($(i).selectedIndex === -1) $(i).value = ''; });
   if (params.get('sort')) $('sort').value = params.get('sort'); if ($('sort').selectedIndex === -1) $('sort').value = 'featured';
@@ -144,6 +153,7 @@ function list() {
 }
 
 const SPEC = [['type', 'Type'], ['bhk', 'Bedrooms', v => v + ' BHK'], ['bath', 'Bathrooms'], ['balcony', 'Balconies'], ['size', 'Size'], ['floor', 'Floor'], ['furnishing', 'Furnishing'], ['construction', 'Construction'], ['facing', 'Facing'], ['parking', 'Parking'], ['road', 'Road'], ['water', 'Water'], ['power', 'Electricity'], ['landUse', 'Land use']];
+const nearby = x => [['school', 'School', 1.2], ['hospital', 'Hospital', 2.4], ['shop', 'Market', .8], ['train', 'Railway station', 5.1]].map(([i, t, k], n) => [i, t, (k + ((x.id * (n + 3)) % 9) / 10).toFixed(1)]);
 function property() {
   const x = store.list.find(p => p.id === +params.get('id') && p.status !== 'Hidden'), main = document.querySelector('main');
   if (!x) { main.innerHTML = '<div class="w res"><div class="none"><h1>Property not found</h1><p>It may have been removed.</p><a class="btn dk" href="properties.html">See all properties</a></div></div>'; return; }
@@ -151,21 +161,23 @@ function property() {
   const sale = x.deal === 'Sale', emiFits = sale && x.type !== 'Agricultural land', imgs = x.imgs?.length ? x.imgs : ['plot'], n = esc(x.name);
   const near = live().filter(p => p.id !== x.id && p.deal === x.deal).sort((a, b) => (groupOf(b.type) === groupOf(x.type)) - (groupOf(a.type) === groupOf(x.type)) || (b.city === x.city) - (a.city === x.city)).slice(0, 4);
   main.innerHTML = `<div class="w"><p class="crumb"><a href="index.html">Home</a> / <a href="properties.html?deal=${sale ? 'Sale' : 'Rent'}">For ${sale ? 'sale' : 'rent'}</a> / ${n}</p>
-<div class="prop"><div><div class="shot"><button type="button" class="open" id="big" aria-label="Open the picture full screen"><img src="${src(imgs[0])}" alt="${n}"></button>${tags(x)}</div>
+<div class="prop"><div><div class="shot"><button type="button" class="open" id="big" aria-label="Open the picture full screen"><img src="${src(imgs[0], 1400)}" alt="${n}"></button>${tags(x)}</div>
 ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((i, k) => `<button type="button" data-pic="${k}" aria-label="Picture ${k + 1} of ${imgs.length}"${k ? '' : ' aria-current="true"'}><img src="${src(i)}" alt=""></button>`).join('')}</div>` : ''}
+<p class="mut" id="by" style="font-size:14px;margin-top:8px"></p>
 <div class="info"><div class="ttl"><div><p class="ref">${ref(x)}</p><h1>${n}</h1><p class="mut" style="margin-top:8px">${esc(x.area)}, ${esc(x.city)}</p></div><span class="pair">${heart(x)}${shareBtn(x)}</span></div><p class="price">${price(x)}</p>
 <dl class="spec">${SPEC.filter(([k]) => x[k]).map(([k, t, f]) => `<div><dt>${t}</dt><dd>${esc(f ? f(x[k]) : x[k])}</dd></div>`).join('')}</dl>
 <section><h2>About this property</h2><p style="margin-top:10px;max-width:65ch">${esc(x.desc)}</p></section>
 ${x.amenities?.length ? `<section><h2>Features</h2><ul class="am">${x.amenities.map(a => `<li>${esc(a)}</li>`).join('')}</ul></section>` : ''}
-<section><h2>Location</h2><p style="margin:10px 0 14px">${esc(x.area)}, ${esc(x.city)}. We share the exact address when you plan a visit.</p><a class="btn dk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.area + ', ' + x.city)}">See the area on Google Maps</a></section>
+<section><h2>Location</h2><p style="margin:10px 0 14px">${esc(x.area)}, ${esc(x.city)}. The circle shows the area only. We share the exact address when you plan a visit.</p>${place(x) ? `<div class="map" id="propmap" role="region" aria-label="Map of the area"></div>` : ''}<h3 class="nh">Nearby, sample distances</h3><ul class="near">${nearby(x).map(([i, t, k]) => `<li>${icon(i)}<span>${t}</span><b>${k} km</b></li>`).join('')}</ul><a class="btn dk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.area + ', ' + x.city)}">See the area on Google Maps</a></section>
 ${emiFits ? `<section class="emi"><h2>Estimated EMI</h2><output id="eo" for="e1 e2 e3"></output><div class="three"><label>Down payment %<input id="e1" type="number" min="0" max="90" value="20"></label><label>Interest %<input id="e2" type="number" min="1" max="20" step="0.1" value="8.5"></label><label>Years<input id="e3" type="number" min="1" max="30" value="20"></label></div><p class="mut">Change the numbers to match your bank's offer.</p></section>` : ''}</div></div>
 <aside class="side" id="enquire"><div class="p"><h2>Ask about this property</h2>${enquiry('Visit this property', '', x)}</div></aside></div>
 <section style="padding-bottom:64px"><div class="top"><div><h2>Similar properties</h2></div></div><div class="grid">${near.map(card).join('')}</div></section></div>
 <dialog class="view" aria-label="Pictures of ${n}"><img alt="${n}"><p></p><button type="button" data-go="-1" aria-label="Previous picture">${icon('left')}</button><button type="button" data-go="1" aria-label="Next picture">${icon('right')}</button><button type="button" data-go="0" aria-label="Close">${icon('close')}</button></dialog>`;
+  if ($('propmap')) showMap($('propmap'), [x], true);
   let at = 0; const dlg = main.querySelector('dialog');
   const show = k => {
     at = (k + imgs.length) % imgs.length;
-    $('big').firstChild.src = dlg.querySelector('img').src = src(imgs[at]); dlg.querySelector('p').textContent = `${at + 1} of ${imgs.length}`;
+    $('big').firstChild.src = dlg.querySelector('img').src = src(imgs[at], 1400); const by = PHOTOS[imgs[at]]; $('by').textContent = by ? `Sample photo by ${by[1]} on Unsplash` : 'Sample picture'; dlg.querySelector('p').textContent = `${at + 1} of ${imgs.length}`;
     main.querySelectorAll('[data-pic]').forEach((b, i) => i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   };
   show(0); dlg.classList.toggle('one', imgs.length < 2);
@@ -209,7 +221,57 @@ document.addEventListener('submit', e => {
   out.innerHTML = kept ? 'Demo: saved in this browser only, nothing was sent. See it in the <a href="admin.html#enquiries">admin demo</a>.' : 'Demo: your browser blocked saving, and nothing was sent.';
 });
 
+// ---- Map: Leaflet with OpenStreetMap, loaded only when a map is about to be seen ----
+let leaflet;
+const loadLeaflet = () => leaflet ||= new Promise((ok, no) => {
+  document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">');
+  const s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; s.crossOrigin = '';
+  s.onload = () => ok(window.L); s.onerror = no; document.head.append(s);
+});
+const tag = x => x.deal === 'Rent' && x.price < L ? `₹${+(x.price / 1000).toFixed(1)}k` : x.price >= CR ? `₹${+(x.price / CR).toFixed(2)} Cr` : `₹${+(x.price / L).toFixed(1)} L`;
+function showMap(el, list, one) {
+  el.list = list;
+  const paint = async () => {
+    let M; try { M = await loadLeaflet(); } catch { el.innerHTML = '<p class="nomap">The map could not load. Please check your connection.</p>'; return; }
+    if (!el.map) {
+      el.map = M.map(el, { scrollWheelZoom: false }).setView([25.9, 74.9], 7);
+      M.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(el.map);
+      el.pins = M.layerGroup().addTo(el.map);
+    }
+    el.pins.clearLayers(); const at = el.list.map(x => [x, place(x)]).filter(p => p[1]);
+    if (one) { M.circle(at[0][1], { radius: 900, color: '#12636b', weight: 2, fillOpacity: .18 }).addTo(el.pins); el.map.setView(at[0][1], 13); return; }
+    // Zoomed out: one pin per city. Zoomed in: one pin per property.
+    const pins = () => {
+      el.pins.clearLayers();
+      if (el.map.getZoom() < 11) {
+        for (const c of new Set(at.map(([x]) => x.city))) {
+          const here = at.filter(([x]) => x.city === c), box = M.latLngBounds(here.map(p => p[1]));
+          M.marker(box.getCenter(), { title: c, alt: `${c}, ${here.length} sample properties. Zoom in.`, icon: M.divIcon({ className: 'pin', html: `<span>${esc(c)}, ${here.length}</span>`, iconSize: null }) }).addTo(el.pins).on('click', () => el.map.flyToBounds(box, { padding: [60, 60], maxZoom: 13, animate: !still }));
+        }
+        return;
+      }
+      for (const [x, p] of at) M.marker(p, { title: x.name, alt: `${x.name}, ${price(x)}`, icon: M.divIcon({ className: 'pin', html: `<span>${tag(x)}</span>`, iconSize: null }) }).addTo(el.pins)
+        .bindPopup(`<a class="pop" href="property.html?id=${x.id}"><img src="${cover(x)}" alt=""><b>${esc(x.name)}</b><span>${esc(x.area)}, ${esc(x.city)}</span><strong>${price(x)}</strong></a>`, { minWidth: 210 });
+    };
+    if (el.onzoom) el.map.off('zoomend', el.onzoom);
+    let was; el.onzoom = () => { const near = el.map.getZoom() >= 11; if (near !== was) { was = near; pins(); } }; el.map.on('zoomend', el.onzoom);
+    el.map.invalidateSize(); if (at.length) el.map.fitBounds(M.latLngBounds(at.map(p => p[1])), { padding: [50, 50], maxZoom: 13, animate: false }); was = undefined; el.onzoom();
+  };
+  if (el.map) { paint(); return; }
+  if (el.watch) return;
+  el.watch = new IntersectionObserver(e => { if (e.some(i => i.isIntersecting)) { el.watch.disconnect(); paint(); } }, { rootMargin: '300px' }); el.watch.observe(el);
+}
+
+// ---- Gentle motion: sections rise into place once, as they are reached ----
+function motion() {
+  if (still) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.main > section, .kinds li, .info > section, .res > .grid, .con .w > *, .text > *').forEach(el => { if (el.getBoundingClientRect().top > innerHeight * .9) { el.classList.add('rv'); io.observe(el); } });
+}
+
 frame();
 optionBar();
-({ home, list, property })[document.body.dataset.page]?.();
+const credits = () => { $('credits').innerHTML = [...new Map(Object.values(PHOTOS).map(p => [p[2], p])).values()].map(p => `<li><a href="https://unsplash.com/@${p[2]}" target="_blank" rel="noopener">${esc(p[1])}</a></li>`).join(''); };
+({ home, list, property, credits })[document.body.dataset.page]?.();
+motion();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
