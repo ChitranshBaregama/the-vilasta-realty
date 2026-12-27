@@ -10,4 +10,6 @@ All properties, prices and pictures are examples, and the enquiry form does not 
 | C. Haveli | https://chitranshbaregama.github.io/the-vilasta-realty/?option=c |
 | D. Daylight | https://chitranshbaregama.github.io/the-vilasta-realty/?option=d |
 
-Plain HTML, CSS and JavaScript, with no build step. Listings are at the top of `app.js`.
+`admin.html` is a demo: it has no login and saves only in the visitor's browser.
+
+Plain HTML, CSS and JavaScript, with no build step. Sample listings are in `data.js`.

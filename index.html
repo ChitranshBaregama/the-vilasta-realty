@@ -15,6 +15,7 @@
 <link rel="icon" href="img/mark.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Federo&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="options.css">
 </head>
 <body data-page="home">
@@ -24,18 +25,21 @@
 <div class="w"><h1>Find your next home in Rajasthan</h1><p>Villas, flats, farmhouses, agricultural land and commercial property to buy or rent.</p>
 <div class="sw" role="group" aria-label="See the villa by"><button type="button" id="bd" aria-pressed="false">Day</button><button type="button" id="be" aria-pressed="true">Evening</button></div>
 <form class="finder" id="finder"><div class="deal" role="group" aria-label="Buy or rent"><button type="button" data-deal="Sale" aria-pressed="true">Buy</button><button type="button" data-deal="Rent" aria-pressed="false">Rent</button></div>
-<div class="row"><label>City<select id="city"><option value="">All cities</option></select></label><label>Property type<select id="type"><option value="">All types</option></select></label><label>Area or keyword<input id="q" type="search" placeholder="Pushkar Road, pool, tube well"></label><button class="btn dk">Search</button></div></form></div>
+<div class="row"><label>City<select id="city"><option value="">All cities</option></select></label><label>Property type<select id="type"><option value="">All types</option></select></label><label>Area, name or property ID<input id="q" type="search" placeholder="Pushkar Road, pool, tube well"></label><button class="btn dk">Search</button></div></form></div>
 </section>
 <nav class="kinds" aria-label="Property types"><ul class="w" id="kinds"></ul></nav>
 <div class="w cols"><div class="main">
-<section id="sale"></section>
+<section id="featured"></section>
+<section id="fresh"></section>
 <section class="band"><div class="t"><h2>Selling or renting out your property?</h2><ol><li>Send the details and the price you expect.</li><li>We visit, check the papers and take photos.</li><li>We speak to each buyer first, then arrange the visit.</li></ol><a class="btn" href="index.html?want=sell#enquire">List your property</a></div><img src="img/house.jpg" alt="Three-storey Jaipur house with arched windows" loading="lazy"></section>
 <section id="land"></section>
 <section id="rent"></section>
+<section id="commercial"></section>
 <section><div class="top"><div><h2>Search by city</h2></div></div><div class="cities" id="cities"></div></section>
 </div>
 <aside class="side" id="enquire"><img src="img/room.jpg" alt=""><div class="p"><h2>Tell us what you need</h2></div></aside></div>
 </main>
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

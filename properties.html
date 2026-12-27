@@ -15,20 +15,23 @@
 <link rel="icon" href="img/mark.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Federo&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="options.css">
 </head>
 <body data-page="list">
 <main>
-<section class="bar"><div class="w"><h1>Search properties</h1><form class="filters" id="filters">
-<label class="wide">Area or keyword<input id="q" type="search" placeholder="Pushkar Road, pool, tube well"></label>
+<section class="bar"><div class="w"><h1 id="title">Search properties</h1><form class="filters" id="filters">
+<label class="wide">Area, name or property ID<input id="q" type="search" placeholder="Pushkar Road, pool, VR-103"></label>
 <label>City<select id="city"><option value="">All cities</option></select></label>
 <label>Buy or rent<select id="deal"><option value="">Both</option><option value="Sale">Buy</option><option value="Rent">Rent</option></select></label>
 <label>Property type<select id="type"><option value="">All types</option></select></label>
-<label>Bedrooms<select id="bhk"><option value="">Any</option><option value="2">2 BHK</option><option value="3">3 BHK</option><option value="4">4 BHK or more</option></select></label>
-<label>Budget<select id="budget"></select></label>
-<button class="btn dk">Search</button></form></div></section>
-<section class="w res"><div class="hd"><div><h2 id="count" role="status"></h2><label style="display:flex;align-items:center;gap:10px;min-height:44px;width:auto"><input id="fav" type="checkbox" style="width:20px;min-height:20px">Show only saved</label></div><label>Sort by<select id="sort"><option value="">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label></div><div class="grid" id="grid"></div></section>
+<label>Bedrooms<select id="bhk"><option value="">Any</option><option value="1">1 BHK</option><option value="2">2 BHK</option><option value="3">3 BHK</option><option value="4">4 BHK</option><option value="5">5 BHK or more</option></select></label>
+<label>Lowest price<select id="min"></select></label><label>Highest price<select id="max"></select></label>
+<details><summary id="more">More filters</summary><div class="filters in"><label>Bathrooms<select id="bath"><option value="">Any</option><option value="1">1 or more</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="4">4 or more</option></select></label><label>Furnishing<select id="furnishing"><option value="">Any</option><option value="Furnished">Furnished</option><option value="Semi-furnished">Semi-furnished</option><option value="Unfurnished">Unfurnished</option></select></label><label>Construction<select id="construction"><option value="">Any</option><option value="Ready">Ready</option><option value="Under construction">Under construction</option></select></label><label>Facing<select id="facing"><option value="">Any</option><option value="North">North</option><option value="South">South</option><option value="East">East</option><option value="West">West</option></select></label><label>Parking<select id="parking"><option value="">Any</option><option value="Yes">Available</option><option value="No">Not available</option></select></label><label>Feature<select id="amenity"><option value="">Any</option></select></label></div></details>
+<button class="btn dk">Search</button><button type="button" class="btn ghost" data-clear>Clear filters</button></form></div></section>
+<section class="w res"><div class="hd"><div><h2 id="count" role="status"></h2><label class="tick" style="min-height:44px;width:auto"><input id="fav" type="checkbox"><span>Show only saved</span></label></div><label>Sort by<select id="sort"><option value="featured">Featured first</option><option value="new">Newest first</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="large">Largest area</option></select></label></div><div class="grid" id="grid"></div></section>
 </main>
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

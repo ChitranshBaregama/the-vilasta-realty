@@ -1,52 +1,21 @@
-// The Vilasta Realty: shared data and behaviour for all three pages.
-// Every listing below is a SAMPLE. Replace LISTINGS with the client's real properties.
-const L = 1e5, CR = 1e7;
-const LISTINGS = [
-  { id: 1, type: 'Flat', deal: 'Sale', city: 'Jaipur', area: 'Vaishali Nagar', price: 65 * L, name: '3 BHK flat with balcony', bhk: 3, size: '1,450 sq ft', extra: ['Lift', 'Parking'], img: 'flat' },
-  { id: 2, type: 'Villa', deal: 'Sale', city: 'Udaipur', area: 'Fatehpura', price: 2.4 * CR, name: '4 BHK villa with pool', bhk: 4, size: '3,800 sq ft', extra: ['Pool', 'Garden'], img: 'villa' },
-  { id: 3, type: 'Farmhouse', deal: 'Sale', city: 'Ajmer', area: 'Pushkar Road', price: 95 * L, name: 'Farmhouse on open land', bhk: 3, size: '2 bigha', extra: ['Veranda', 'Borewell'], img: 'farm' },
-  { id: 4, type: 'Plot', deal: 'Sale', city: 'Jaipur', area: 'Jagatpura', price: 32 * L, name: 'Walled residential plot', bhk: 0, size: '200 sq yd', extra: ['30 ft road', 'East facing'], img: 'plot' },
-  { id: 5, type: 'House', deal: 'Sale', city: 'Jaipur', area: 'Malviya Nagar', price: 1.35 * CR, name: 'Three-storey family house', bhk: 5, size: '250 sq yd', extra: ['Terrace', 'Gate parking'], img: 'house' },
-  { id: 6, type: 'Shop', deal: 'Sale', city: 'Kota', area: 'Talwandi', price: 48 * L, name: 'Shop on the main road', bhk: 0, size: '420 sq ft', extra: ['Ground floor', 'Glass front'], img: 'shop' },
-  { id: 7, type: 'Flat', deal: 'Rent', city: 'Kota', area: 'Talwandi', price: 18000, name: 'Furnished 2 BHK flat', bhk: 2, size: '1,050 sq ft', extra: ['Furnished', 'Balcony'], img: 'room' },
-  { id: 8, type: 'Flat', deal: 'Rent', city: 'Jaipur', area: 'Jagatpura', price: 26000, name: 'High-floor 3 BHK flat', bhk: 3, size: '1,500 sq ft', extra: ['Lift', 'Power backup'], img: 'flat2' },
-  { id: 9, type: 'Shop', deal: 'Rent', city: 'Ajmer', area: 'Vaishali Nagar', price: 35000, name: 'First-floor shop', bhk: 0, size: '600 sq ft', extra: ['Lift', 'Glass front'], img: 'shop' },
-  { id: 10, type: 'Agricultural land', deal: 'Sale', city: 'Ajmer', area: 'Nasirabad Road', price: 40 * L, name: 'Irrigated farm land', bhk: 0, size: '5 bigha', extra: ['Tube well', 'Road access'], img: 'agri' },
-  { id: 11, type: 'Agricultural land', deal: 'Sale', city: 'Kota', area: 'Baran Road', price: 84 * L, name: 'Wheat land with pump house', bhk: 0, size: '12 bigha', extra: ['Pump house', 'Road access'], img: 'agri2' },
-  { id: 12, type: 'Villa', deal: 'Rent', city: 'Ajmer', area: 'Pushkar Road', price: 85000, name: 'Villa with pool for rent', bhk: 4, size: '3,600 sq ft', extra: ['Pool', 'Terrace'], img: 'day' },
-  { id: 13, type: 'Office', deal: 'Rent', city: 'Jaipur', area: 'Malviya Nagar', price: 60000, name: 'Office floor with parking', bhk: 0, size: '1,200 sq ft', extra: ['Lift', 'Parking'], img: 'office' },
-  { id: 14, type: 'Warehouse', deal: 'Rent', city: 'Kota', area: 'Jhalawar Road', price: 110000, name: 'Warehouse with three loading doors', bhk: 0, size: '8,000 sq ft', extra: ['Truck access', 'Loading doors'], img: 'warehouse' },
-  { id: 15, type: 'Hotel', deal: 'Sale', city: 'Ajmer', area: 'Pushkar Road', price: 6.5 * CR, name: 'Hotel with pool', bhk: 0, size: '36 rooms', extra: ['Pool', 'Parking'], img: 'hotel' },
-];
-// value, label, icon, group
-const TYPES = [
-  ['Flat', 'Flats', 'flat', 'Homes'], ['Villa', 'Villas', 'villa', 'Homes'], ['House', 'Houses', 'home', 'Homes'],
-  ['Farmhouse', 'Farmhouses', 'tree', 'Land'], ['Agricultural land', 'Agricultural land', 'crop', 'Land'], ['Plot', 'Plots', 'plot', 'Land'],
-  ['Shop', 'Shops', 'shop', 'Commercial'], ['Office', 'Offices', 'office', 'Commercial'], ['Warehouse', 'Warehouses', 'warehouse', 'Commercial'], ['Hotel', 'Hotels', 'hotel', 'Commercial'],
-];
-const GROUPS = { Homes: 'All homes', Land: 'All land and farmhouses', Commercial: 'All commercial' };
-const groupOf = type => TYPES.find(t => t[0] === type)[3];
-const typeOptions = el => { el.insertAdjacentHTML('beforeend', Object.entries(GROUPS).map(([g, all]) => `<optgroup label="${g === 'Land' ? 'Land and farmhouses' : g}"><option value="${g}">${all}</option>${TYPES.filter(t => t[3] === g).map(t => `<option value="${t[0]}">${t[1]}</option>`).join('')}</optgroup>`).join('')); };
+// The Vilasta Realty: behaviour for the public pages. Data and helpers are in data.js.
+const PHONE = '919636013978'; // Client to confirm this number is on WhatsApp.
 const CITIES = [['Ajmer', 'farm'], ['Jaipur', 'house'], ['Udaipur', 'villa'], ['Kota', 'flat2']];
-const BUDGETS = {
-  Sale: [[50 * L, 'Up to ₹50 lakh'], [CR, 'Up to ₹1 crore'], [2 * CR, 'Up to ₹2 crore'], [5 * CR, 'Up to ₹5 crore']],
-  Rent: [[20000, 'Up to ₹20,000 a month'], [30000, 'Up to ₹30,000 a month'], [60000, 'Up to ₹60,000 a month'], [100000, 'Up to ₹1,00,000 a month']],
-};
+const PRICES = { Sale: [25 * L, 50 * L, CR, 2 * CR, 5 * CR, 10 * CR], Rent: [10000, 20000, 30000, 60000, 100000, 200000] };
 const PATHS = {
   flat: 'M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3', villa: 'M3 11l6-5 6 5v7H3zM15 12h6v6h-6M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1',
   home: 'M3 11l9-7 9 7M5 10v11h14V10M10 21v-6h4v6', tree: 'M2 20h20M4 20v-7l5-4 5 4v7M18 20v-6M18 14a3 3 0 1 1 0-6 3 3 0 0 1 0 6',
   plot: 'M3 8l9-4 9 4-9 4zM3 8v8l9 4 9-4V8M12 12v8', shop: 'M4 10v11h16V10M3 10l2-6h14l2 6zM9 21v-6h6v6',
   crop: 'M12 21V9M12 13c-4 0-6-2-6-5 4 0 6 2 6 5M12 9c0-3 1.500-5 4-6 1 3 0 6-4 6M12 17c4 0 6-2 6-5-4 0-6 2-6 5M3 21h18', office: 'M4 21V3h16v18M2 21h20M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-5h4v5', warehouse: 'M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10', hotel: 'M3 20V6M3 16h18v4M21 16v-3a3 3 0 0 0-3-3h-7v6M7 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
+  menu: 'M4 7h16M4 12h16M4 17h16', share: 'M12 15V4M8 7l4-4 4 4M5 12v8h14v-8', chat: 'M4 20l1.300-4A8 8 0 1 1 8 18.700zM9 9c0 3 3 6 6 6', close: 'M6 6l12 12M18 6L6 18',
   heart: 'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.700a4.500 4.500 0 0 1 8 2.700c0 6-8 11-8 11z', left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7',
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5', key: 'M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8M11 12l9-9M16 7l3 3', plus: 'M12 5v14M5 12h14', phone: 'M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z',
 };
-const $ = id => document.getElementById(id);
 const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[n]}"/></svg>`;
-const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
-const price = x => x.deal === 'Rent' ? inr(x.price) + ' a month' : x.price >= CR ? `₹${(x.price / CR).toFixed(2)} crore` : `₹${x.price / L} lakh`;
-const facts = x => [x.bhk && x.bhk + ' BHK', x.size, ...x.extra].filter(Boolean);
+const facts = x => [x.bhk && x.bhk + ' BHK', x.size].filter(Boolean).map(esc);
+const wa = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+const pageUrl = x => new URL('property.html?id=' + x.id, location.href).href;
 const params = new URLSearchParams(location.search);
-
 function optionBar() {
   if (params.has('clean')) return;
   document.body.insertAdjacentHTML('beforeend', `<nav class="options" aria-label="Design themes"><span>${OPTIONS[option][0]}</span>${Object.entries(OPTIONS).map(([k, [n]]) => `<a href="?option=${k}" data-theme="${k}" title="${n}" aria-label="Theme ${k.toUpperCase()}, ${n}"${k === option ? ' aria-current="true"' : ''}>${k.toUpperCase()}</a>`).join('')}</nav>`);
@@ -67,29 +36,43 @@ function optionBar() {
 let saved = [];
 try { saved = JSON.parse(localStorage.getItem('vilasta-saved')) || []; } catch { /* storage unavailable */ }
 
-const card = x => `<article class="card"><div class="ph"><img src="img/${x.img}.jpg" alt="${x.name}" loading="lazy"><div class="tags"><span>For ${x.deal.toLowerCase()}</span><span>Sample</span></div></div>
-<div class="in"><h3><a href="property.html?id=${x.id}">${x.name}</a></h3><p class="facts">${facts(x).slice(0, 2).join(', ')}</p><p class="mut">${x.area}, ${x.city}</p><p class="price">${price(x)}</p></div>
-<div class="act"><button type="button" class="save" data-save="${x.id}" aria-pressed="${saved.includes(x.id)}" aria-label="Save ${x.name}">${icon('heart')}</button><a class="btn" href="property.html?id=${x.id}#enquire" aria-label="Contact us about ${x.name}">Contact</a></div></article>`;
+const heart = x => `<button type="button" class="save" data-save="${x.id}" aria-pressed="${saved.includes(x.id)}" aria-label="Save ${esc(x.name)}">${icon('heart')}</button>`;
+const shareBtn = x => `<button type="button" class="save" data-share="${x.id}" aria-label="Share ${esc(x.name)}">${icon('share')}</button>`;
+const tags = x => `<div class="tags"><span>${x.status === 'Live' ? 'For ' + x.deal.toLowerCase() : esc(x.status)}</span>${x.featured ? '<span>Featured</span>' : ''}<span>Sample</span></div>`;
+const card = x => `<article class="card"><div class="ph"><img src="${cover(x)}" alt="${esc(x.name)}" loading="lazy">${tags(x)}</div>
+<div class="in"><p class="ref">${esc(x.type)}, ${ref(x)}</p><h3><a href="property.html?id=${x.id}">${esc(x.name)}</a></h3><p class="facts">${facts(x).join(', ')}</p><p class="mut">${esc(x.area)}, ${esc(x.city)}</p><p class="price">${price(x)}</p></div>
+<div class="act"><span class="pair">${heart(x)}${shareBtn(x)}</span><a class="btn" href="property.html?id=${x.id}#enquire" aria-label="Enquire about ${esc(x.name)}">Enquire</a></div></article>`;
 
-const enquiry = (want, msg = '') => `<form class="enq" novalidate><label>Your name<input name="name" autocomplete="name"></label><label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
-<label>I want to<select name="want">${['Buy a property', 'Rent a property', 'Sell my property', 'Rent out my property'].map(o => `<option${o === want ? ' selected' : ''}>${o}</option>`).join('')}</select></label>
-<label>City and details<input name="msg" value="${msg}" placeholder="For example, 5 bigha near Ajmer"></label><button class="btn">Send enquiry</button><p role="status"></p></form>`;
+const WANTS = ['Buy a property', 'Rent a property', 'Sell my property', 'Rent out my property', 'Get a call back'];
+const enquiry = (want, msg = '', x) => `<form class="enq" novalidate data-prop="${x ? x.id : ''}"><label>Your name<input name="name" autocomplete="name"></label><label>Mobile number<input name="phone" type="tel" autocomplete="tel"></label>
+${x ? '<label>Email, if you like<input name="email" type="email" autocomplete="email"></label>' : ''}<label>I want to<select name="want">${(x ? ['Visit this property', 'Get more details', 'Get a call back'] : WANTS).map(o => `<option${o === want ? ' selected' : ''}>${o}</option>`).join('')}</select></label>
+${x ? '<div class="two"><label>Visit date<input name="visit" type="date"></label><label>Best time to call<select name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>' : ''}
+<label>${x ? 'Message' : 'City and details'}<input name="msg" value="${esc(msg)}" placeholder="${x ? 'For example, I can visit on Sunday' : 'For example, 5 bigha near Ajmer'}"></label>
+<label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="tick"><input name="consent" type="checkbox"><span>You may contact me about this enquiry. <a href="privacy.html">Privacy</a></span></label>
+<button class="btn">Send enquiry</button><button type="button" class="btn ghost" data-wa>${icon('chat')}Send on WhatsApp</button><p role="status"></p></form>`;
 
+const NAV = [['Buy', 'deal=Sale'], ['Rent', 'deal=Rent'], ['Homes', 'type=Homes'], ['Land', 'type=Land'], ['Commercial', 'type=Commercial']];
 function frame() {
-  const page = document.body.dataset.page, here = (p, d) => page === p && (!d || params.get('deal') === d) ? ' aria-current="page"' : '';
-  document.body.insertAdjacentHTML('afterbegin', `<header><div class="w"><a class="logo" href="index.html" aria-label="The Vilasta Realty, home"><img src="img/${option === 'd' ? 'mark-dark' : 'mark'}.png" alt=""><span><img src="img/${option === 'd' ? 'word-dark' : 'word'}.png" alt="">Realty</span></a>
-<nav class="main" aria-label="Main"><a href="properties.html?deal=Sale"${here('list', 'Sale')}>Buy</a><a href="properties.html?deal=Rent"${here('list', 'Rent')}>Rent</a>${['Land', 'Commercial'].map(g => `<a href="properties.html?type=${g}"${page === 'list' && params.get('type') === g ? ' aria-current="page"' : ''}>${g}</a>`).join('')}<a href="#contact">Contact</a></nav>
-<a class="call" href="tel:+919636013978">96360 13978</a><a class="btn" href="index.html?want=sell#enquire">List your property</a></div></header>`);
-  document.body.insertAdjacentHTML('beforeend', `<section class="con" id="contact"><div class="w"><div><h2>Talk to an advisor</h2><p style="margin-top:14px"><a href="tel:+919636013978">+91 96360 13978</a></p><p>thevilasta@gmail.com</p></div><p><b>Ajmer</b><br>Plot No. 1, Abhiyanta Nagar, Chourasiyawas Road, Vaishali Nagar</p><p><b>Ahmedabad</b><br>2109-1, Gali No. 9, Navi Maholat, Panch Kuva</p></div></section>
-<footer><div class="w"><span>The Vilasta Realty</span><span>Design sample. All properties, prices and pictures are examples.</span></div></footer>
-<nav class="dock" aria-label="Quick links"><a href="index.html"${here('home')}>${icon('home')}Home</a><a href="properties.html?deal=Sale"${here('list', 'Sale')}>${icon('search')}Buy</a><a href="properties.html?deal=Rent"${here('list', 'Rent')}>${icon('key')}Rent</a><a href="index.html?want=sell#enquire">${icon('plus')}Sell</a><a href="tel:+919636013978">${icon('phone')}Call</a></nav>`);
+  const page = document.body.dataset.page, on = q => { const [k, v] = q.split('='); return page === 'list' && params.get(k) === v ? ' aria-current="page"' : ''; };
+  const cur = p => page === p ? ' aria-current="page"' : '', d = option === 'd' ? '-dark' : '';
+  const links = NAV.map(([t, q]) => `<a href="properties.html?${q}"${on(q)}>${t}</a>`).join('') + `<a href="about.html"${cur('about')}>About</a><a href="#contact">Contact</a>`;
+  document.body.insertAdjacentHTML('afterbegin', `<header><div class="w"><a class="logo" href="index.html" aria-label="The Vilasta Realty, home"><img src="img/mark${d}.png" alt=""><span><img src="img/word${d}.png" alt="">Realty</span></a>
+<nav class="main" aria-label="Main">${links}</nav><a class="call" href="tel:+${PHONE}">96360 13978</a><a class="btn" href="index.html?want=sell#enquire">List your property</a>
+<details class="menu"><summary aria-label="Menu">${icon('menu')}</summary><nav aria-label="Menu">${links}${TYPES.map(t => `<a class="sub" href="properties.html?type=${encodeURIComponent(t[0])}">${t[1]}</a>`).join('')}<a href="index.html?want=sell#enquire">List your property</a></nav></details></div></header>`);
+  document.body.insertAdjacentHTML('beforeend', `<section class="con" id="contact"><div class="w"><div><h2>Talk to an advisor</h2><p style="margin-top:14px"><a href="tel:+${PHONE}">+91 96360 13978</a></p><p>thevilasta@gmail.com</p><p style="margin-top:14px"><a class="btn dk" style="font-size:16px" href="${wa('Hello, I have a question about a property.')}" target="_blank" rel="noopener">${icon('chat')}WhatsApp us</a></p></div><p><b>Ajmer</b><br>Plot No. 1, Abhiyanta Nagar, Chourasiyawas Road, Vaishali Nagar</p><p><b>Ahmedabad</b><br>2109-1, Gali No. 9, Navi Maholat, Panch Kuva</p></div></section>
+<footer><div class="w"><nav aria-label="Footer"><a href="index.html">Home</a><a href="properties.html">All properties</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="admin.html">Admin demo</a></nav><span>Design sample. All properties, prices and pictures are examples.</span></div></footer>
+<nav class="dock" aria-label="Quick links"><a href="index.html"${cur('home')}>${icon('home')}Home</a><a href="properties.html?deal=Sale"${on('deal=Sale')}>${icon('search')}Buy</a><a href="properties.html?deal=Rent"${on('deal=Rent')}>${icon('key')}Rent</a><a href="index.html?want=sell#enquire">${icon('plus')}Sell</a><a href="tel:+${PHONE}">${icon('phone')}Call</a></nav>`);
+  document.querySelector('.menu nav').onclick = e => { if (e.target.closest('a')) document.querySelector('.menu').open = false; };
 }
 
-const options = (el, list) => el.insertAdjacentHTML('beforeend', list.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''));
+const options = (el, list) => el.insertAdjacentHTML('beforeend', list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(''));
+const typeOptions = el => { el.insertAdjacentHTML('beforeend', Object.entries(GROUPS).map(([g, all]) => `<optgroup label="${g === 'Land' ? 'Land and farmhouses' : g}"><option value="${g}">${all}</option>${TYPES.filter(t => t[3] === g).map(t => `<option value="${t[0]}">${t[1]}</option>`).join('')}</optgroup>`).join('')); };
+const cityNames = () => [...new Set([...CITIES.map(c => c[0]), ...live().map(x => x.city)])].map(c => [c, c]);
+const newest = (a, b) => b.added.localeCompare(a.added) || b.id - a.id;
 
 function home() {
-  options($('city'), CITIES.map(([c]) => [c, c]));
-  typeOptions($('type'));
+  options($('city'), cityNames()); typeOptions($('type'));
   let deal = 'Sale';
   document.querySelectorAll('[data-deal]').forEach(b => b.onclick = () => {
     deal = b.dataset.deal;
@@ -106,57 +89,91 @@ function home() {
   if (option === 'd') light(true);
 
   $('kinds').innerHTML = TYPES.map(([v, t, i]) => `<li><a href="properties.html?type=${encodeURIComponent(v)}">${icon(i)}${t}</a></li>`).join('');
-  $('cities').innerHTML = CITIES.map(([c, i]) => { const n = LISTINGS.filter(x => x.city === c).length; return `<a href="properties.html?city=${c}"><img src="img/${i}.jpg" alt="" loading="lazy"><b>${c}</b><span>${n} sample ${n === 1 ? 'property' : 'properties'}</span></a>`; }).join('');
+  $('cities').innerHTML = CITIES.map(([c, i]) => { const n = live().filter(x => x.city === c).length; return `<a href="properties.html?city=${c}"><img src="img/${i}.jpg" alt="" loading="lazy"><b>${c}</b><span>${n} sample ${n === 1 ? 'property' : 'properties'}</span></a>`; }).join('');
   const rail = (id, title, sub, href, list) => {
+    if (!list.length) { $(id).remove(); return; }
     $(id).innerHTML = `<div class="top"><div><h2>${title}</h2><p>${sub}</p></div><a href="${href}">See all</a><div class="arr"><button type="button" aria-label="Previous: ${title}">${icon('left')}</button><button type="button" aria-label="Next: ${title}">${icon('right')}</button></div></div><div class="rail">${list.map(card).join('')}</div>`;
     const r = $(id).querySelector('.rail'), [a, b] = $(id).querySelectorAll('.arr button');
     const sync = () => { a.disabled = r.scrollLeft < 5; b.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 5; };
     a.onclick = () => r.scrollBy({ left: -r.clientWidth * .9, behavior: 'smooth' }); b.onclick = () => r.scrollBy({ left: r.clientWidth * .9, behavior: 'smooth' });
     r.onscroll = sync; new ResizeObserver(sync).observe(r); sync();
   };
-  rail('sale', 'Properties for sale', 'Homes and commercial property across Rajasthan', 'properties.html?deal=Sale', LISTINGS.filter(x => x.deal === 'Sale' && groupOf(x.type) !== 'Land'));
-  rail('land', 'Land and farmhouses', 'Agricultural land, farmhouses and plots', 'properties.html?type=Land', LISTINGS.filter(x => groupOf(x.type) === 'Land'));
-  rail('rent', 'Properties for rent', 'Homes, shops, offices and warehouses', 'properties.html?deal=Rent', LISTINGS.filter(x => x.deal === 'Rent'));
+  const all = live().sort(newest);
+  rail('featured', 'Featured properties', 'Chosen by our team', 'properties.html?sort=featured', all.filter(x => x.featured));
+  rail('fresh', 'Newly added', 'The latest homes, land and commercial property', 'properties.html?sort=new', all.slice(0, 6));
+  rail('land', 'Land and farmhouses', 'Agricultural land, farmhouses and plots', 'properties.html?type=Land', all.filter(x => groupOf(x.type) === 'Land'));
+  rail('rent', 'Properties for rent', 'Homes, shops, offices and warehouses', 'properties.html?deal=Rent', all.filter(x => x.deal === 'Rent'));
+  rail('commercial', 'Commercial property', 'Shops, offices, warehouses and hotels', 'properties.html?type=Commercial', all.filter(x => groupOf(x.type) === 'Commercial'));
   $('enquire').querySelector('.p').insertAdjacentHTML('beforeend', enquiry(params.get('want') === 'sell' ? 'Sell my property' : 'Buy a property'));
 }
 
 function list() {
-  options($('city'), CITIES.map(([c]) => [c, c]));
-  typeOptions($('type'));
-  const ids = ['q', 'city', 'deal', 'type', 'bhk', 'budget'];
-  const budgets = () => { const d = $('deal').value; $('budget').innerHTML = '<option value="">Any budget</option>'; if (d) options($('budget'), BUDGETS[d]); $('budget').disabled = !d; };
+  options($('city'), cityNames()); typeOptions($('type'));
+  options($('amenity'), [...new Set(live().flatMap(x => x.amenities || []))].sort().map(a => [a, a]));
+  const ids = ['q', 'city', 'deal', 'type', 'bhk', 'min', 'max', 'bath', 'furnishing', 'construction', 'facing', 'parking', 'amenity'];
+  const more = ids.slice(7);
+  const short = n => n >= CR ? `₹${n / CR} crore` : n >= L ? `₹${n / L} lakh` : inr(n);
+  const budgets = () => { const d = $('deal').value; for (const [i, t] of [['min', 'No minimum'], ['max', 'No maximum']]) { $(i).innerHTML = `<option value="">${d ? t : 'Pick buy or rent first'}</option>`; if (d) options($(i), PRICES[d].map(n => [n, short(n)])); $(i).disabled = !d; } };
   const draw = () => {
     const v = Object.fromEntries(ids.map(i => [i, $(i).value.trim()])), words = v.q.toLowerCase().split(/\s+/).filter(Boolean);
-    const found = LISTINGS.filter(x => (!v.city || x.city === v.city) && (!v.deal || x.deal === v.deal) && (!v.type || x.type === v.type || groupOf(x.type) === v.type)
-      && (!v.bhk || (v.bhk === '4' ? x.bhk >= 4 : x.bhk === +v.bhk)) && (!v.budget || x.price <= +v.budget) && (!$('fav').checked || saved.includes(x.id))
-      && words.every(w => [x.name, x.type, x.area, x.city, ...facts(x)].join(' ').toLowerCase().includes(w)));
-    const s = $('sort').value; if (s) found.sort((a, b) => s === 'low' ? a.price - b.price : b.price - a.price);
+    const same = k => !v[k] || x_[k] === v[k]; let x_;
+    const found = live().filter(x => { x_ = x; return ['city', 'deal', 'furnishing', 'construction', 'facing', 'parking'].every(same)
+      && (!v.type || x.type === v.type || groupOf(x.type) === v.type) && (!v.bhk || (v.bhk === '5' ? x.bhk >= 5 : x.bhk === +v.bhk)) && (!v.bath || x.bath >= +v.bath)
+      && (!v.min || x.price >= +v.min) && (!v.max || x.price <= +v.max) && (!v.amenity || (x.amenities || []).includes(v.amenity)) && (!$('fav').checked || saved.includes(x.id))
+      && words.every(w => [ref(x), x.name, x.type, x.area, x.city, x.size, x.bhk ? x.bhk + ' bhk' : '', ...(x.amenities || [])].join(' ').toLowerCase().includes(w)); });
+    const by = { new: newest, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, large: (a, b) => (b.sqft || 0) - (a.sqft || 0), featured: (a, b) => !!b.featured - !!a.featured || newest(a, b) };
+    found.sort(by[$('sort').value]);
     $('count').textContent = `${found.length} sample ${found.length === 1 ? 'property' : 'properties'}`;
-    $('grid').innerHTML = found.map(card).join('') || '<div class="none"><h2>No match for this search yet</h2><p>Clear the filters, or call us and tell us what you need.</p><button type="button" class="btn dk" id="clear">Clear filters</button></div>';
-    if ($('clear')) $('clear').onclick = () => { ids.forEach(i => $(i).value = ''); $('fav').checked = false; budgets(); draw(); };
-    const q = new URLSearchParams(ids.filter(i => v[i]).map(i => [i, v[i]])); if (option) q.set('option', option);
+    const n = more.filter(i => v[i]).length; $('more').textContent = n ? `More filters, ${n} on` : 'More filters';
+    $('grid').innerHTML = found.map(card).join('') || '<div class="none"><h2>No match for this search yet</h2><p>Clear the filters, or call us and tell us what you need.</p><button type="button" class="btn dk" data-clear>Clear filters</button></div>';
+    const q = new URLSearchParams(ids.filter(i => v[i]).map(i => [i, v[i]])); q.set('sort', $('sort').value); q.set('option', option);
     try { history.replaceState(null, '', '?' + q); } catch { /* not allowed in some previews */ }
   };
-  ids.forEach(i => { if (i === 'budget') budgets(); if (params.get(i)) $(i).value = params.get(i); if ($(i).selectedIndex === -1) $(i).value = ''; });
+  const clear = () => { ids.forEach(i => $(i).value = ''); $('fav').checked = false; budgets(); draw(); };
+  ids.forEach(i => { if (i === 'min') budgets(); if (params.get(i)) $(i).value = params.get(i); if ($(i).selectedIndex === -1) $(i).value = ''; });
+  if (params.get('sort')) $('sort').value = params.get('sort'); if ($('sort').selectedIndex === -1) $('sort').value = 'featured';
+  if (more.some(i => $(i).value)) $('more').parentElement.open = true;
+  const type = TYPES.find(t => t[0] === $('type').value), where = $('city').value;
+  if (type || where) { $('title').textContent = `${type ? type[1] : 'Properties'}${where ? ' in ' + where : ''}`; document.title = `${$('title').textContent} | The Vilasta Realty`; }
   $('deal').onchange = () => { budgets(); draw(); };
-  ['city', 'type', 'bhk', 'budget', 'sort', 'fav'].forEach(i => $(i).onchange = draw);
+  [...ids.filter(i => i !== 'q' && i !== 'deal'), 'sort', 'fav'].forEach(i => $(i).onchange = draw);
   $('q').oninput = draw; $('filters').onsubmit = e => { e.preventDefault(); draw(); };
+  document.addEventListener('click', e => { if (e.target.closest('[data-clear]')) clear(); });
   document.addEventListener('saved', () => $('fav').checked && draw());
   draw();
 }
 
+const SPEC = [['type', 'Type'], ['bhk', 'Bedrooms', v => v + ' BHK'], ['bath', 'Bathrooms'], ['balcony', 'Balconies'], ['size', 'Size'], ['floor', 'Floor'], ['furnishing', 'Furnishing'], ['construction', 'Construction'], ['facing', 'Facing'], ['parking', 'Parking'], ['road', 'Road'], ['water', 'Water'], ['power', 'Electricity'], ['landUse', 'Land use']];
 function property() {
-  const x = LISTINGS.find(p => p.id === +params.get('id')), main = document.querySelector('main');
+  const x = store.list.find(p => p.id === +params.get('id') && p.status !== 'Hidden'), main = document.querySelector('main');
   if (!x) { main.innerHTML = '<div class="w res"><div class="none"><h1>Property not found</h1><p>It may have been removed.</p><a class="btn dk" href="properties.html">See all properties</a></div></div>'; return; }
   document.title = `${x.name}, ${x.city} | The Vilasta Realty`;
-  const sale = x.deal === 'Sale', emiFits = sale && x.type !== 'Agricultural land', spec = [['Type', x.type], x.bhk && ['Bedrooms', x.bhk + ' BHK'], ['Size', x.size], ['Features', x.extra.join(', ')], ['Area', `${x.area}, ${x.city}`]].filter(Boolean);
-  const near = LISTINGS.filter(p => p !== x && p.deal === x.deal).sort((a, b) => (groupOf(b.type) === groupOf(x.type)) - (groupOf(a.type) === groupOf(x.type)) || (b.city === x.city) - (a.city === x.city)).slice(0, 4);
-  main.innerHTML = `<div class="w"><p class="crumb"><a href="index.html">Home</a> / <a href="properties.html?deal=${x.deal}">For ${x.deal.toLowerCase()}</a> / ${x.name}</p>
-<div class="prop"><div><div class="shot"><img src="img/${x.img}.jpg" alt="${x.name}"><div class="tags"><span>For ${x.deal.toLowerCase()}</span><span>Sample</span></div></div>
-<div class="info"><div><h1>${x.name}</h1><p class="mut" style="margin-top:8px">${x.area}, ${x.city}</p></div><p class="price">${price(x)}</p><dl class="spec">${spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  const sale = x.deal === 'Sale', emiFits = sale && x.type !== 'Agricultural land', imgs = x.imgs?.length ? x.imgs : ['plot'], n = esc(x.name);
+  const near = live().filter(p => p.id !== x.id && p.deal === x.deal).sort((a, b) => (groupOf(b.type) === groupOf(x.type)) - (groupOf(a.type) === groupOf(x.type)) || (b.city === x.city) - (a.city === x.city)).slice(0, 4);
+  main.innerHTML = `<div class="w"><p class="crumb"><a href="index.html">Home</a> / <a href="properties.html?deal=${sale ? 'Sale' : 'Rent'}">For ${sale ? 'sale' : 'rent'}</a> / ${n}</p>
+<div class="prop"><div><div class="shot"><button type="button" class="open" id="big" aria-label="Open the picture full screen"><img src="${src(imgs[0])}" alt="${n}"></button>${tags(x)}</div>
+${imgs.length > 1 ? `<div class="thumbs">${imgs.map((i, k) => `<button type="button" data-pic="${k}" aria-label="Picture ${k + 1} of ${imgs.length}"${k ? '' : ' aria-current="true"'}><img src="${src(i)}" alt=""></button>`).join('')}</div>` : ''}
+<div class="info"><div class="ttl"><div><p class="ref">${ref(x)}</p><h1>${n}</h1><p class="mut" style="margin-top:8px">${esc(x.area)}, ${esc(x.city)}</p></div><span class="pair">${heart(x)}${shareBtn(x)}</span></div><p class="price">${price(x)}</p>
+<dl class="spec">${SPEC.filter(([k]) => x[k]).map(([k, t, f]) => `<div><dt>${t}</dt><dd>${esc(f ? f(x[k]) : x[k])}</dd></div>`).join('')}</dl>
+<section><h2>About this property</h2><p style="margin-top:10px;max-width:65ch">${esc(x.desc)}</p></section>
+${x.amenities?.length ? `<section><h2>Features</h2><ul class="am">${x.amenities.map(a => `<li>${esc(a)}</li>`).join('')}</ul></section>` : ''}
+<section><h2>Location</h2><p style="margin:10px 0 14px">${esc(x.area)}, ${esc(x.city)}. We share the exact address when you plan a visit.</p><a class="btn dk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.area + ', ' + x.city)}">See the area on Google Maps</a></section>
 ${emiFits ? `<section class="emi"><h2>Estimated EMI</h2><output id="eo" for="e1 e2 e3"></output><div class="three"><label>Down payment %<input id="e1" type="number" min="0" max="90" value="20"></label><label>Interest %<input id="e2" type="number" min="1" max="20" step="0.1" value="8.5"></label><label>Years<input id="e3" type="number" min="1" max="30" value="20"></label></div><p class="mut">Change the numbers to match your bank's offer.</p></section>` : ''}</div></div>
-<aside class="side" id="enquire"><div class="p"><h2>Ask about this property</h2>${enquiry(sale ? 'Buy a property' : 'Rent a property', `${x.name}, ${x.city}`)}</div></aside></div>
-<section style="padding-bottom:64px"><div class="top"><div><h2>Similar properties</h2></div></div><div class="grid">${near.map(card).join('')}</div></section></div>`;
+<aside class="side" id="enquire"><div class="p"><h2>Ask about this property</h2>${enquiry('Visit this property', '', x)}</div></aside></div>
+<section style="padding-bottom:64px"><div class="top"><div><h2>Similar properties</h2></div></div><div class="grid">${near.map(card).join('')}</div></section></div>
+<dialog class="view" aria-label="Pictures of ${n}"><img alt="${n}"><p></p><button type="button" data-go="-1" aria-label="Previous picture">${icon('left')}</button><button type="button" data-go="1" aria-label="Next picture">${icon('right')}</button><button type="button" data-go="0" aria-label="Close">${icon('close')}</button></dialog>`;
+  let at = 0; const dlg = main.querySelector('dialog');
+  const show = k => {
+    at = (k + imgs.length) % imgs.length;
+    $('big').firstChild.src = dlg.querySelector('img').src = src(imgs[at]); dlg.querySelector('p').textContent = `${at + 1} of ${imgs.length}`;
+    main.querySelectorAll('[data-pic]').forEach((b, i) => i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  };
+  show(0); dlg.classList.toggle('one', imgs.length < 2);
+  main.addEventListener('click', e => {
+    const p = e.target.closest('[data-pic]'), g = e.target.closest('[data-go]');
+    if (p) show(+p.dataset.pic); else if (e.target.closest('#big')) dlg.showModal(); else if (g) +g.dataset.go ? show(at + +g.dataset.go) : dlg.close(); else if (e.target === dlg) dlg.close();
+  });
+  dlg.onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
   if (!emiFits) return;
   const emi = () => {
     const down = +$('e1').value, rate = +$('e2').value, years = +$('e3').value, ok = down >= 0 && down <= 90 && rate > 0 && rate <= 20 && years >= 1 && years <= 30;
@@ -166,20 +183,33 @@ ${emiFits ? `<section class="emi"><h2>Estimated EMI</h2><output id="eo" for="e1 
   ['e1', 'e2', 'e3'].forEach(i => $(i).oninput = emi); emi();
 }
 
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-save]'); if (!b) return;
-  const id = +b.dataset.save; saved = saved.includes(id) ? saved.filter(i => i !== id) : [...saved, id];
-  try { localStorage.setItem('vilasta-saved', JSON.stringify(saved)); } catch { /* storage unavailable */ }
-  document.querySelectorAll(`[data-save="${id}"]`).forEach(o => o.setAttribute('aria-pressed', saved.includes(id)));
-  document.dispatchEvent(new Event('saved'));
+document.addEventListener('click', async e => {
+  const s = e.target.closest('[data-share]'), b = e.target.closest('[data-save]'), w = e.target.closest('[data-wa]');
+  if (b) {
+    const id = +b.dataset.save; saved = saved.includes(id) ? saved.filter(i => i !== id) : [...saved, id];
+    try { localStorage.setItem('vilasta-saved', JSON.stringify(saved)); } catch { /* storage unavailable */ }
+    document.querySelectorAll(`[data-save="${id}"]`).forEach(o => o.setAttribute('aria-pressed', saved.includes(id)));
+    document.dispatchEvent(new Event('saved'));
+  } else if (s) {
+    const x = store.list.find(p => p.id === +s.dataset.share), url = pageUrl(x);
+    try { if (navigator.share) await navigator.share({ title: x.name, url }); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch (err) { if (err.name !== 'AbortError') toast(url); }
+  } else if (w) {
+    const f = w.closest('form').elements, x = store.list.find(p => p.id === +w.closest('form').dataset.prop);
+    window.open(wa(['Hello, ' + (f.name.value.trim() ? 'I am ' + f.name.value.trim() + '.' : ''), 'I want to: ' + f.want.value, x && `Property: ${x.name}, ${ref(x)}, ${pageUrl(x)}`, f.visit?.value && 'Visit date: ' + f.visit.value, f.msg.value.trim()].filter(Boolean).join('\n')), '_blank', 'noopener');
+  }
 });
+function toast(t) { const p = document.createElement('p'); p.className = 'toast'; p.setAttribute('role', 'status'); p.textContent = t; document.body.append(p); setTimeout(() => p.remove(), 4000); }
 document.addEventListener('submit', e => {
   const f = e.target; if (!f.matches('.enq')) return; e.preventDefault();
-  const ok = f.elements.name.value.trim() && f.elements.phone.value.replace(/\D/g, '').length >= 10;
-  f.querySelector('[role=status]').textContent = ok ? 'This is a design sample, so nothing was sent. The live site will send this to The Vilasta team.' : 'Please add your name and a 10-digit phone number.';
+  const v = Object.fromEntries(new FormData(f)), out = f.querySelector('[role=status]'); if (v.website) return;
+  const bad = !v.name.trim() ? ['name', 'Please add your name.'] : v.phone.replace(/\D/g, '').length < 10 ? ['phone', 'Please add a 10-digit mobile number.'] : v.email && !/^\S+@\S+\.\S+$/.test(v.email) ? ['email', 'Please check the email address.'] : !v.consent ? ['consent', 'Please tick the box so we may contact you.'] : null;
+  if (bad) { out.textContent = bad[1]; f.elements[bad[0]].focus(); return; }
+  store.enquiries.unshift({ id: Date.now(), date: new Date().toISOString(), name: v.name.trim(), phone: v.phone.trim(), email: v.email || '', want: v.want, msg: v.msg.trim(), visit: v.visit || '', time: v.time || '', prop: +f.dataset.prop || 0, status: 'New', note: '', follow: '' });
+  const kept = persist(); f.reset();
+  out.innerHTML = kept ? 'Demo: saved in this browser only, nothing was sent. See it in the <a href="admin.html#enquiries">admin demo</a>.' : 'Demo: your browser blocked saving, and nothing was sent.';
 });
 
 frame();
 optionBar();
-({ home, list, property })[document.body.dataset.page]();
+({ home, list, property })[document.body.dataset.page]?.();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
