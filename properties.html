@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Properties for sale and rent | The Vilasta Realty</title>
+<meta name="description" content="Search homes, farmhouses, agricultural land, plots and commercial property by city, type, bedrooms and budget.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="The Vilasta Realty: website design sample">
+<meta property="og:description" content="Four design themes to try. Tap A, B, C or D at the bottom of the page.">
+<meta property="og:image" content="https://chitranshbaregama.github.io/the-vilasta-realty/img/villa.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="theme.js"></script>
+<link rel="icon" href="img/mark.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Federo&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body data-page="list">
+<main>
+<section class="bar"><div class="w"><h1>Search properties</h1><form class="filters" id="filters">
+<label class="wide">Area or keyword<input id="q" type="search" placeholder="Pushkar Road, pool, tube well"></label>
+<label>City<select id="city"><option value="">All cities</option></select></label>
+<label>Buy or rent<select id="deal"><option value="">Both</option><option value="Sale">Buy</option><option value="Rent">Rent</option></select></label>
+<label>Property type<select id="type"><option value="">All types</option></select></label>
+<label>Bedrooms<select id="bhk"><option value="">Any</option><option value="2">2 BHK</option><option value="3">3 BHK</option><option value="4">4 BHK or more</option></select></label>
+<label>Budget<select id="budget"></select></label>
+<button class="btn dk">Search</button></form></div></section>
+<section class="w res"><div class="hd"><div><h2 id="count" role="status"></h2><label style="display:flex;align-items:center;gap:10px;min-height:44px;width:auto"><input id="fav" type="checkbox" style="width:20px;min-height:20px">Show only saved</label></div><label>Sort by<select id="sort"><option value="">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label></div><div class="grid" id="grid"></div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
