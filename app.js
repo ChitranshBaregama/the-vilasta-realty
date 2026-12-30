@@ -11,6 +11,7 @@ const PATHS = {
   plot: 'M3 8l9-4 9 4-9 4zM3 8v8l9 4 9-4V8M12 12v8', shop: 'M4 10v11h16V10M3 10l2-6h14l2 6zM9 21v-6h6v6',
   crop: 'M12 21V9M12 13c-4 0-6-2-6-5 4 0 6 2 6 5M12 9c0-3 1.500-5 4-6 1 3 0 6-4 6M12 17c4 0 6-2 6-5-4 0-6 2-6 5M3 21h18', office: 'M4 21V3h16v18M2 21h20M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-5h4v5', warehouse: 'M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10', hotel: 'M3 20V6M3 16h18v4M21 16v-3a3 3 0 0 0-3-3h-7v6M7 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
   pin: 'M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12M12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4',
+  pause: 'M9 6v12M15 6v12', play: 'M8 5l11 7-11 7z',
   menu: 'M4 7h16M4 12h16M4 17h16', share: 'M12 15V4M8 7l4-4 4 4M5 12v8h14v-8', chat: 'M4 20l1.300-4A8 8 0 1 1 8 18.700zM9 9c0 3 3 6 6 6', close: 'M6 6l12 12M18 6L6 18',
   school: 'M2 9l10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6M22 9v6', hospital: 'M4 21V5h16v16M2 21h20M12 8v6M9 11h6M10 21v-4h4v4', train: 'M6 4h12v12H6zM6 10h12M9 13h.010M15 13h.010M8 16l-3 5M16 16l3 5',
   heart: 'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.700a4.500 4.500 0 0 1 8 2.700c0 6-8 11-8 11z', left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7',
@@ -82,6 +83,25 @@ const typeOptions = el => { el.insertAdjacentHTML('beforeend', Object.entries(GR
 const cityNames = () => [...new Set([...CITIES.map(c => c[0]), ...live().map(x => x.city)])].map(c => [c, c]);
 const newest = (a, b) => b.added.localeCompare(a.added) || b.id - a.id;
 
+// Property rows move on by one card every few seconds. They wait while touched, hovered, focused or off screen, and stop with the pause button.
+let rows = 0;
+function autoScroll(r, btn, title) {
+  let on = !still, seen = false, hold = false, until = Date.now() + 1200 * rows++;
+  const show = () => { btn.innerHTML = icon(on ? 'pause' : 'play'); btn.setAttribute('aria-label', (on ? 'Pause moving: ' : 'Start moving: ') + title); };
+  const wait = ms => { until = Math.max(until, Date.now() + ms); };
+  btn.onclick = () => { on = !on; until = 0; hold = false; show(); }; show();
+  const box = r.parentElement;
+  box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold = true; }); box.addEventListener('pointerleave', () => { hold = false; wait(1500); });
+  for (const ev of ['touchstart', 'touchmove', 'wheel', 'click']) r.addEventListener(ev, () => wait(7000), { passive: true });
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; }, { threshold: .5 }).observe(r);
+  setInterval(() => {
+    if (!on || !seen || hold || document.hidden || Date.now() < until || r.contains(document.activeElement)) return;
+    if (r.scrollWidth <= r.clientWidth + 5) return;
+    const step = r.children[1].offsetLeft - r.children[0].offsetLeft, end = r.scrollLeft + r.clientWidth > r.scrollWidth - 8;
+    r.scrollTo({ left: end ? 0 : r.scrollLeft + step, behavior: 'smooth' }); until = Date.now() + 3200;
+  }, 400);
+}
+
 function home() {
   options($('city'), cityNames()); typeOptions($('type'));
   let deal = 'Sale';
@@ -102,11 +122,12 @@ function home() {
   $('cities').innerHTML = CITIES.map(([c, i]) => { const n = live().filter(x => x.city === c).length; return `<a href="properties.html?city=${c}"><img src="${src(i)}" alt="" loading="lazy"><b>${c}</b><span>${n} sample ${n === 1 ? 'property' : 'properties'}</span></a>`; }).join('');
   const rail = (id, title, sub, href, list) => {
     if (!list.length) { $(id).remove(); return; }
-    $(id).innerHTML = `<div class="top"><div><h2>${title}</h2><p>${sub}</p></div><a href="${href}">See all</a><div class="arr"><button type="button" aria-label="Previous: ${title}">${icon('left')}</button><button type="button" aria-label="Next: ${title}">${icon('right')}</button></div></div><div class="rail">${list.map(card).join('')}</div>`;
-    const r = $(id).querySelector('.rail'), [a, b] = $(id).querySelectorAll('.arr button');
+    $(id).innerHTML = `<div class="top"><div><h2>${title}</h2><p>${sub}</p></div><a href="${href}">See all</a><div class="arr"><button type="button" aria-label="Previous: ${title}">${icon('left')}</button><button type="button" aria-label="Next: ${title}">${icon('right')}</button><button type="button" class="auto" aria-label="Pause moving: ${title}">${icon('pause')}</button></div></div><div class="rail">${list.map(card).join('')}</div>`;
+    const r = $(id).querySelector('.rail'), [a, b, c] = $(id).querySelectorAll('.arr button');
     const sync = () => { a.disabled = r.scrollLeft < 5; b.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 5; };
     a.onclick = () => r.scrollBy({ left: -r.clientWidth * .9, behavior: 'smooth' }); b.onclick = () => r.scrollBy({ left: r.clientWidth * .9, behavior: 'smooth' });
     r.onscroll = sync; new ResizeObserver(sync).observe(r); sync();
+    autoScroll(r, c, title);
   };
   const all = live().sort(newest);
   rail('featured', 'Featured properties', 'Chosen by our team', 'properties.html?sort=featured', all.filter(x => x.featured).sort((a, b) => (groupOf(b.type) === 'Homes') - (groupOf(a.type) === 'Homes')));
