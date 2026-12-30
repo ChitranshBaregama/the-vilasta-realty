@@ -338,6 +338,44 @@ const credits = () => { $('credits').innerHTML = [...new Map(Object.values(PHOTO
   addEventListener('scroll', () => { const y = Math.max(0, scrollY); if (Math.abs(y - last) < 8) return; h.classList.toggle('away', y > last && y > 160 && !h.querySelector('details[open]') && !h.querySelector(':focus-visible')); last = y; }, { passive: true });
   h.addEventListener('focusin', () => h.classList.remove('away')); }
 
+// ---- Call-back pop-up: once per visitor, 20 seconds into the visit, on browsing pages only ----
+// Closing it keeps it away for 7 days, sending it for 90. Add ?popup=1 to any browsing page address to see it at once.
+function callback() {
+  const KEY = 'vilasta-callback', test = params.has('popup');
+  if (!['home', 'list', 'property', 'about'].includes(document.body.dataset.page)) return;
+  let start;
+  try {
+    if (!test && Date.now() < +localStorage.getItem(KEY)) return;
+    start = +sessionStorage.getItem(KEY) || Date.now(); sessionStorage.setItem(KEY, start);
+  } catch { if (!test) return; start = Date.now(); }
+  const rest = days => { try { localStorage.setItem(KEY, Date.now() + days * 864e5); } catch { /* storage unavailable */ } };
+  const open = () => {
+    const busy = document.querySelector('dialog[open], .menu[open]') || document.activeElement?.matches('input, select, textarea') || document.hidden;
+    if (busy) { setTimeout(open, 4000); return; }
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="cb" aria-labelledby="cbt"><img src="img/villa-pc-s.webp" alt=""><button type="button" class="cbx" aria-label="Close">${icon('close')}</button>
+<form novalidate><h2 id="cbt" tabindex="-1" autofocus>Tell us what you are looking for</h2><p>Leave your number and our team will call you back.</p>
+<fieldset><legend>I want to</legend>${[['Buy', 'Buy a property'], ['Rent', 'Rent a property'], ['Sell', 'Sell my property']].map(([t, v], i) => `<label><input type="radio" name="want" value="${v}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</fieldset>
+<label>City<select name="city"><option>Any city</option>${CITIES.map(c => `<option>${esc(c[0])}</option>`).join('')}<option>Other</option></select></label><label>Your name<input name="name" autocomplete="name" maxlength="60"></label>
+<label class="full">Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="17" placeholder="10-digit number"></label>
+<label class="tick full"><input name="consent" type="checkbox"><span>You may call or WhatsApp me about this. <a href="privacy.html">Privacy</a></span></label>
+<button class="btn full">Request a call</button><p class="full cbs" role="status">WhatsApp opens with your details. Press send there.</p></form></dialog>`);
+    const d = document.querySelector('dialog.cb'), f = d.querySelector('form'), out = d.querySelector('.cbs');
+    d.showModal(); rest(7);
+    d.querySelector('.cbx').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => d.remove();
+    f.onsubmit = e => {
+      e.preventDefault(); const v = Object.fromEntries(new FormData(f)), n = v.phone.replace(/\D/g, '').replace(/^(0|91)(?=\d{10}$)/, '');
+      const bad = !v.name.trim() ? ['name', 'Please add your name.'] : !/^[6-9]\d{9}$/.test(n) ? ['phone', 'Please check the mobile number. It should have 10 digits.'] : !v.consent ? ['consent', 'Please tick the box so we may contact you.'] : null;
+      if (bad) { out.textContent = bad[1]; out.classList.add('bad'); f.elements[bad[0]].focus(); return; }
+      store.enquiries.unshift({ id: Date.now(), date: new Date().toISOString(), name: v.name.trim(), phone: n, email: '', want: v.want, msg: `City: ${v.city}\nFrom the call-back pop-up`, visit: '', time: '', prop: 0, status: 'New', note: '', follow: '' }); persist(); rest(90);
+      const url = wa(`Hello, I am ${v.name.trim()}.\nPlease call me back on ${n}.\nI want to: ${v.want}\nCity: ${v.city}`);
+      f.innerHTML = `<h2 id="cbt" tabindex="-1">Almost done</h2><p class="full">Press send in WhatsApp so that our team gets your number.</p><a class="btn full" href="${esc(url)}" target="_blank" rel="noopener">${icon('chat')}Open WhatsApp</a>`;
+      f.querySelector('h2').focus(); window.open(url, '_blank', 'noopener');
+    };
+  };
+  setTimeout(open, test ? 300 : Math.max(3000, start + 20000 - Date.now()));
+}
+
 ({ home, list, property, credits, sell, corporate, contact })[document.body.dataset.page]?.();
 motion();
+callback();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

@@ -188,3 +188,13 @@ header{transition:transform .28s ease}header.away{transform:translateY(-105%)}
 @media(min-width:761px){.ban{min-height:clamp(440px,min(43vw,100svh - 106px),760px)}}
 @media(max-width:760px){.ban{min-height:min(520px,136vw)}}
 .spots{background:#0c1f2b8c;border-radius:20px;padding:0 4px 0 12px}.spots .auto{background:none}
+/* call-back pop-up: card on PC, sheet from the bottom on phones */
+.cb{width:min(760px,94vw);max-width:none;max-height:94dvh;margin:auto;padding:0;border:0;border-radius:14px;background:#fff;color:var(--ink);overflow:auto;box-shadow:0 30px 80px -20px #000a}.cb[open]{display:grid;grid-template-columns:.8fr 1.2fr}
+.cb::backdrop{background:#0c1f2ba6}.cb>img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:74% 50%;position:absolute;inset:0 60% 0 0;width:40%}.cb form{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:26px 26px 20px}
+.cb form>h2,.cb form>p,.cb fieldset,.cb .full{grid-column:1/-1}.cb h2{font-size:27px;line-height:1.15;margin:0;padding-right:34px;outline:0}.cb p{margin:0;font-size:15px;color:var(--soft)}
+.cb fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cb legend{font-weight:600;font-size:13.5px;margin-bottom:5px;padding:0}.cb fieldset label{position:relative;display:block}.cb fieldset input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}
+.cb fieldset span{display:grid;place-items:center;min-height:42px;border:1px solid #7f9298;border-radius:8px;font-size:15px}.cb fieldset :checked+span{background:var(--teal);border-color:var(--teal);color:#fff}.cb fieldset :focus-visible+span{outline:3px solid var(--honey);outline-offset:2px}
+.cb input,.cb select{border-color:#7f9298}.cb .btn{min-height:46px}.cb p.cbs{font-size:13.5px}.cb p.cbs.bad{color:#a3261b;font-weight:600}
+.cbx{position:absolute;z-index:1;top:12px;right:12px;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--mist);color:var(--ink);display:grid;place-items:center}.cbx svg{width:20px;height:20px}
+@media(max-width:760px){.cb{width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92dvh}.cb[open]{display:block}.cb>img{display:none}.cb form{padding:20px 16px calc(16px + env(safe-area-inset-bottom));gap:11px}.cb h2{font-size:23px}}
+@media(prefers-reduced-motion:no-preference){.cb[open]{animation:cb .28s ease}@keyframes cb{from{opacity:0;transform:translateY(24px)}}}
