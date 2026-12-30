@@ -1,15 +1,12 @@
 # The Vilasta Realty: website design sample
 
-A sample property website with four design themes, for client review.
-All properties, prices and pictures are examples, and the enquiry form does not send anything.
+Property website for client review, in the client's chosen theme (A, Evening).
+All properties, prices and pictures are examples, and the forms do not send anything unless the visitor uses WhatsApp.
 
-| Theme | Link |
-|---|---|
-| A. Evening | https://chitranshbaregama.github.io/the-vilasta-realty/?option=a |
-| B. Rose Metal | https://chitranshbaregama.github.io/the-vilasta-realty/?option=b |
-| C. Haveli | https://chitranshbaregama.github.io/the-vilasta-realty/?option=c |
-| D. Daylight | https://chitranshbaregama.github.io/the-vilasta-realty/?option=d |
+- Live sample: https://chitranshbaregama.github.io/the-vilasta-realty/
+- Contact numbers, email, office address, map pin and cities: top of `app.js`
+- Sample listings: `data.js`
+- `sell.html` is for owners, `corporate.html` is Corporate Land Solutions
+- `admin.html` is a demo: it has no login and saves only in the visitor's browser
 
-`admin.html` is a demo: it has no login and saves only in the visitor's browser.
-
-Plain HTML, CSS and JavaScript, with no build step. Sample listings are in `data.js`.
+Plain HTML, CSS and JavaScript, with no build step.
