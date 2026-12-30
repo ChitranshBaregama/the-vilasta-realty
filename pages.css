@@ -158,3 +158,16 @@ header .w{min-height:56px}.logo>img{height:33px}header .btn{min-height:40px;padd
 .why ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 22px}.why li{border-top:2px solid #d9b65f;padding-top:11px;font-size:14px;color:var(--soft)}.why b{display:block;font:400 18px/1.2 var(--head);color:var(--ink);margin-bottom:4px}
 @media(max-width:1080px){.why ul{grid-template-columns:1fr 1fr}}
 .cland .am{margin:0}.cland{gap:18px}
+
+/* full-width front picture with the search box on top of it */
+.top1{display:grid;padding:0;gap:0;position:relative}.top1>*{grid-area:1/1}
+.ban{border-radius:0;box-shadow:none;background:#56627a;align-items:start}.ban img{inset:0;width:100%;height:100%;-webkit-mask-image:none;mask-image:none}
+.ban h1,.ban p{text-shadow:0 1px 18px #0c1f2b80}
+.top1 .finder{z-index:1;align-self:end;background:linear-gradient(#17707af5,#0f5760f5);border:1px solid #ffffff2e;box-shadow:0 26px 50px -18px #06141ab3}
+@media(min-width:761px){.ban{min-height:clamp(480px,43vw,760px)}.ban img{left:0;width:100%;object-position:50% 0}.ban::after{background:linear-gradient(90deg,#0c1f2bb8 0,#0c1f2b66 32%,#0c1f2b00 52%),linear-gradient(0deg,#0c1f2b8c 0,#0c1f2b00 26%)}
+.ban .say{width:100%;max-width:1320px;margin:auto;padding:clamp(44px,6.6vw,118px) max(18px,2.4vw) 0}.ban h1{max-width:9.5em;font-size:clamp(36px,4.3vw,66px)}.ban p{max-width:25em;font-size:clamp(15px,1.35vw,19px)}.ban ul{max-width:430px}
+.top1 .finder{order:0;width:calc(100% - 2*max(18px,2.4vw));max-width:1257px;margin:0 auto clamp(20px,2.6vw,40px)}}
+@media(max-width:760px){.ban{min-height:min(575px,150vw)}.ban img{object-position:72% 0}.ban::after{background:linear-gradient(#0c1f2bd9 0,#0c1f2b73 21%,#0c1f2b00 42%)}.ban .say{max-width:none;padding:20px 18px 0}.ban h1{font-size:28px;max-width:none}.ban p{font-size:14px;max-width:19em}.top1 .finder{margin:0 12px 14px}}
+.types{padding-top:30px}
+.ban{align-content:start}.ban picture{display:contents}.ban source{display:none}.ban ul{display:none!important}.ban .say{margin:0 auto}
+@media(max-width:760px){.ban .say{margin:0}}
