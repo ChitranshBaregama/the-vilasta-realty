@@ -171,3 +171,20 @@ header .w{min-height:56px}.logo>img{height:33px}header .btn{min-height:40px;padd
 .types{padding-top:30px}
 .ban{align-content:start}.ban picture{display:contents}.ban source{display:none}.ban ul{display:none!important}.ban .say{margin:0 auto}
 @media(max-width:760px){.ban .say{margin:0}}
+/* sliding front pictures */
+.slides{position:absolute;inset:0;z-index:-2;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.slides::-webkit-scrollbar{display:none}
+.slides picture{display:block!important;position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}.ban::after{pointer-events:none}.ban{z-index:0}.ban .say{pointer-events:none}
+.spots{position:absolute;right:max(18px,2.4vw,calc((100% - 1257px)/2));bottom:44px;display:flex;align-items:center;gap:2px;color:#fff}.spots small{font-size:12.5px;margin-right:8px;text-shadow:0 1px 4px #000c}
+.spots button{width:26px;height:32px;padding:0;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.spots button:not(.auto)::before{content:"";width:9px;height:9px;border-radius:9px;background:#fff;opacity:.6;box-shadow:0 0 0 1px #0006;transition:width .25s}.spots [aria-current=true]::before{width:22px!important;opacity:1!important;background:var(--honey)!important}
+.spots .auto{width:32px;border-radius:50%;background:#0c1f2ba6}.spots .auto svg{width:17px;height:17px}
+@media(max-width:760px){.spots{right:12px;bottom:112px}}
+/* header moves away on scroll down */
+header{transition:transform .28s ease}header.away{transform:translateY(-105%)}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
+/* search box hangs over the lower edge of the picture, so people and cars stay visible */
+@media(min-width:761px){.top1 .finder{margin-bottom:-35px}.ban::after{background:radial-gradient(ellipse 62% 74% at 14% 30%,#0c1f2bcc 0,#0c1f2b99 45%,#0c1f2b00 100%)}.types{padding-top:62px}}
+@media(max-width:760px){.top1 .finder{margin-bottom:-46px}.ban::after{background:linear-gradient(#0c1f2bd1 0,#0c1f2b7a 17%,#0c1f2b00 31%)}.types{padding-top:70px}}
+.top1{z-index:1}
+@media(min-width:761px){.ban{min-height:clamp(440px,min(43vw,100svh - 106px),760px)}}
+@media(max-width:760px){.ban{min-height:min(520px,136vw)}}
+.spots{background:#0c1f2b8c;border-radius:20px;padding:0 4px 0 12px}.spots .auto{background:none}

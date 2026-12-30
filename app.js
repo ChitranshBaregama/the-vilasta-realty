@@ -112,7 +112,28 @@ function slider(sec, title) {
   autoScroll(r, c, title);
 }
 
+// Front pictures slide on every 6 seconds. Swipe, the dots or the pause button also control them; using the search box holds them still.
+function heroSlides() {
+  const r = $('slides'), n = r.children.length, bar = $('spots'); let on = !still, hold = false, seen = true, until = Date.now() + 6500;
+  const copy = r.children[0].cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.querySelector('img').alt = ''; r.append(copy);
+  bar.innerHTML = '<small>Artist\'s impression</small>' + [...Array(n)].map((_, i) => `<button type="button" aria-label="Picture ${i + 1} of ${n}"></button>`).join('') + '<button type="button" class="auto"></button>';
+  const dots = [...bar.querySelectorAll('button:not(.auto)')], p = bar.querySelector('.auto'), at = () => Math.round(r.scrollLeft / r.clientWidth);
+  const go = (i, how = still ? 'instant' : 'smooth') => r.scrollTo({ left: i * r.clientWidth, behavior: how });
+  const mark = () => dots.forEach((d, i) => d.setAttribute('aria-current', i === at() % n));
+  const show = () => { p.innerHTML = icon(on ? 'pause' : 'play'); p.setAttribute('aria-label', on ? 'Pause pictures' : 'Play pictures'); };
+  dots.forEach((d, i) => d.onclick = () => { go(i); until = Date.now() + 12000; }); p.onclick = () => { on = !on; until = 0; show(); };
+  let end; r.onscroll = () => { mark(); clearTimeout(end); end = setTimeout(() => { if (r.scrollLeft >= n * r.clientWidth - 2) go(0, 'instant'); }, 120); };
+  for (const ev of ['touchstart', 'touchmove', 'wheel']) r.addEventListener(ev, () => { until = Date.now() + 9000; }, { passive: true });
+  $('finder').addEventListener('focusin', () => { hold = true; }); $('finder').addEventListener('focusout', () => { hold = false; until = Date.now() + 5000; });
+  let w = r.clientWidth, cur = 0; new ResizeObserver(() => { if (r.clientWidth !== w) { w = r.clientWidth; go(cur, 'instant'); } }).observe(r); setInterval(() => { if (r.clientWidth === w) cur = at() % n; }, 500);
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; }, { threshold: .3 }).observe(r);
+  addEventListener('load', () => r.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }));
+  mark(); show();
+  setInterval(() => { if (!on || hold || !seen || document.hidden || Date.now() < until) return; const i = at() + 1, im = r.children[i]?.querySelector('img'); if (!im?.complete) return; go(i); until = Date.now() + 6500; }, 300);
+}
+
 function home() {
+  heroSlides();
   options($('city'), cityNames()); typeOptions($('type'));
   let deal = 'Sale';
   const upTo = n => 'Up to ' + (n >= CR ? `₹${n / CR} crore` : n >= L ? `₹${n / L} lakh` : inr(n));
@@ -129,7 +150,6 @@ function home() {
     location.href = 'properties.html?' + q;
   };
   $('quick').innerHTML = [['Buy', 'properties.html?deal=Sale', 'home'], ['Rent', 'properties.html?deal=Rent', 'key'], ['Land', 'properties.html?type=Land', 'crop'], ['Commercial', 'properties.html?type=Commercial', 'office'], ['Corporate', 'corporate.html', 'plot']].map(([t, h, i]) => `<li><a href="${h}"><i>${icon(i)}</i>${t}</a></li>`).join('');
-  $('chips').innerHTML = [['home', 'Homes and villas'], ['crop', 'Land and farmhouses'], ['office', 'Commercial']].map(([i, t]) => `<li>${icon(i)}${t}</li>`).join('');
   $('go').innerHTML = icon('search');
   $('cities').innerHTML = CITIES.map(([c, i]) => { const n = live().filter(x => x.city === c).length; return `<a href="properties.html?city=${c}"><img src="${src(i)}" alt="" loading="lazy"><b>${c}</b><span>${n} sample ${n === 1 ? 'property' : 'properties'}</span></a>`; }).join('');
   const arrows = title => `<div class="arr"><button type="button" aria-label="Previous: ${title}">${icon('left')}</button><button type="button" aria-label="Next: ${title}">${icon('right')}</button><button type="button" class="auto"></button></div>`;
@@ -313,6 +333,11 @@ function motion() {
 
 frame();
 const credits = () => { $('credits').innerHTML = [...new Map(Object.values(PHOTOS).map(p => [p[2], p])).values()].map(p => `<li><a href="https://unsplash.com/@${p[2]}" target="_blank" rel="noopener">${esc(p[1])}</a></li>`).join(''); };
+// The header slides away while scrolling down and comes back on scrolling up.
+{ const h = document.querySelector('header'); let last = scrollY;
+  addEventListener('scroll', () => { const y = Math.max(0, scrollY); if (Math.abs(y - last) < 8) return; h.classList.toggle('away', y > last && y > 160 && !h.querySelector('details[open]') && !h.querySelector(':focus-visible')); last = y; }, { passive: true });
+  h.addEventListener('focusin', () => h.classList.remove('away')); }
+
 ({ home, list, property, credits, sell, corporate, contact })[document.body.dataset.page]?.();
 motion();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
