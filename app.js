@@ -29,9 +29,9 @@ try { saved = JSON.parse(localStorage.getItem('vilasta-saved')) || []; } catch {
 const heart = x => `<button type="button" class="save" data-save="${x.id}" aria-pressed="${saved.includes(x.id)}" aria-label="Save ${esc(x.name)}">${icon('heart')}</button>`;
 const shareBtn = x => `<button type="button" class="save" data-share="${x.id}" aria-label="Share ${esc(x.name)}">${icon('share')}</button>`;
 const tags = x => `<div class="tags"><span>${x.status === 'Live' ? 'For ' + x.deal.toLowerCase() : esc(x.status)}</span>${x.featured ? '<span>Featured</span>' : ''}<span>Sample</span></div>`;
-const card = x => `<article class="card"><div class="ph"><img src="${cover(x)}" alt="${esc(x.name)}" loading="lazy">${tags(x)}</div>
-<div class="in"><p class="ref">${esc(x.type)}, ${ref(x)}</p><h3><a href="property.html?id=${x.id}">${esc(x.name)}</a></h3><p class="facts">${facts(x).join(', ')}</p><p class="mut">${esc(x.area)}, ${esc(x.city)}</p><p class="price">${price(x)}</p></div>
-<div class="act"><span class="pair">${heart(x)}${shareBtn(x)}</span><a class="btn" href="property.html?id=${x.id}#enquire" aria-label="Enquire about ${esc(x.name)}">Enquire</a></div></article>`;
+const card = x => `<article class="card"><div class="ph"><img src="${cover(x)}" alt="${esc(x.name)}" loading="lazy">${tags(x)}${heart(x)}<b class="tagp">${price(x)}</b></div>
+<div class="in"><p class="ref">${esc(x.type)}, ${ref(x)}</p><h3><a href="property.html?id=${x.id}">${esc(x.name)}</a></h3><p class="facts">${facts(x).join(', ')}</p><p class="mut">${esc(x.area)}, ${esc(x.city)}</p></div>
+<div class="act">${shareBtn(x)}<a class="btn" href="property.html?id=${x.id}#enquire" aria-label="Enquire about ${esc(x.name)}">Enquire</a></div></article>`;
 
 const WANTS = ['Buy a property', 'Rent a property', 'Sell my property', 'Rent out my property', 'Get a call back'];
 const enquiry = (want, msg = '', x) => `<form class="enq" novalidate data-prop="${x ? x.id : ''}"><label>Your name<input name="name" autocomplete="name"></label><label>Mobile number<input name="phone" type="tel" autocomplete="tel"></label>
@@ -63,15 +63,19 @@ function frame() {
   const cur = p => page === p ? ' aria-current="page"' : '';
   const links = NAV.map(([t, q]) => `<a href="properties.html?${q}"${on(q)}>${t}</a>`).join('') + `<a href="corporate.html"${cur('corporate')}>Corporate land</a><a href="about.html"${cur('about')}>About</a><a href="#contact">Contact</a>`;
   document.body.insertAdjacentHTML('afterbegin', `<header><div class="w"><a class="logo" href="index.html" aria-label="The Vilasta Realty, home"><img src="img/mark.png" alt=""><span><img src="img/word.png" alt="">Realty</span></a>
-<nav class="main" aria-label="Main">${links}</nav><a class="btn" href="sell.html">${icon('plus')}Sell property</a>
+<nav class="main" aria-label="Main">${links}</nav><a class="btn hcall" href="tel:+${PHONE}">${icon('phone')}Call</a><a class="btn" href="sell.html">Sell property</a>
 <details class="menu"><summary aria-label="Menu">${icon('menu')}</summary><nav aria-label="Menu">${links}${TYPES.map(t => `<a class="sub" href="properties.html?type=${encodeURIComponent(t[0])}">${t[1]}</a>`).join('')}<a href="sell.html">Sell or rent out your property</a></nav></details></div></header>`);
   const contact = `<section class="con" id="contact"><div class="w"><h2>Contact us for buy and sell consultation</h2>${PEOPLE.map(([n, p, t]) => `<div class="who"><b>${n}</b><a class="num" href="tel:+${p}">${t}</a><span class="pair"><a class="btn dk" href="tel:+${p}" aria-label="Call ${n}">${icon('phone')}Call</a><a class="btn ghost" href="https://wa.me/${p}?text=${encodeURIComponent('Hello, I have a question about a property.')}" target="_blank" rel="noopener" aria-label="WhatsApp ${n}">${icon('chat')}WhatsApp</a></span></div>`).join('')}
 <div class="who"><b>Office</b><address>${ADDRESS}</address><a href="mailto:${EMAIL}">${EMAIL}</a><a class="btn ghost" href="${MAP}" target="_blank" rel="noopener">${icon('pin')}Get directions</a></div></div></section>`;
-  const spot = page === 'home' && document.querySelector('.kinds');
-  if (spot) spot.insertAdjacentHTML('afterend', contact); else document.body.insertAdjacentHTML('beforeend', contact);
+  const spot = $('contactspot');
+  if (spot) spot.outerHTML = contact; else document.body.insertAdjacentHTML('beforeend', contact);
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="w"><div class="fa"><b>The Vilasta Real Estate</b><span>Property in ${CITIES.map(c => c[0]).join(', ').replace(/, ([^,]*)$/, ' and $1')}</span><span>${ADDRESS}</span><span>${PEOPLE.map(([n, p, t]) => `${n}: <a href="tel:+${p}">${t}</a>`).join('<br>')}</span><span><a href="mailto:${EMAIL}">${EMAIL}</a>, www.thevilasta.com</span></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="properties.html">All properties</a><a href="sell.html">Sell property</a><a href="corporate.html">Corporate land</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="credits.html">Photo credits</a><a href="admin.html">Admin demo</a></nav><span class="smp">Design sample. All properties, prices and pictures are examples.</span></div></footer>
-<nav class="dock" aria-label="Quick links"><a href="index.html"${cur('home')}>${icon('home')}Home</a><a href="properties.html?deal=Sale"${on('deal=Sale')}>${icon('search')}Buy</a><a class="add" href="sell.html"${cur('sell')}><i>${icon('plus')}</i>Sell</a><a href="properties.html?deal=Rent"${on('deal=Rent')}>${icon('key')}Rent</a><a href="tel:+${PHONE}">${icon('phone')}Call</a></nav>`);
-  document.querySelector('.menu nav').onclick = e => { if (e.target.closest('a')) document.querySelector('.menu').open = false; };
+<nav class="dock" aria-label="Quick links"><a href="index.html"${cur('home')}>${icon('home')}Home</a><a href="properties.html"${page === 'list' && !params.has('fav') ? ' aria-current="page"' : ''}>${icon('search')}Search</a><a class="add" href="sell.html"${cur('sell')}><i>${icon('plus')}</i>Sell/Rent</a><a href="properties.html?fav=1"${page === 'list' && params.has('fav') ? ' aria-current="page"' : ''}>${icon('heart')}Saved</a><button type="button" id="dmenu" aria-expanded="false">${icon('menu')}Menu</button></nav>`);
+  const menu = document.querySelector('.menu');
+  menu.ontoggle = () => $('dmenu').setAttribute('aria-expanded', menu.open);
+  $('dmenu').onclick = () => { menu.open = !menu.open; if (menu.open) menu.querySelector('nav a').focus(); };
+  document.addEventListener('click', e => { if (menu.open && (e.target.closest('.menu nav a') || !e.target.closest('.menu, #dmenu'))) menu.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('dmenu').focus(); } });
 }
 
 const options = (el, list) => el.insertAdjacentHTML('beforeend', list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(''));
@@ -92,12 +96,9 @@ function home() {
     for (const k of ['city', 'type', 'q']) if ($(k).value.trim()) q.set(k, $(k).value.trim());
     location.href = 'properties.html?' + q;
   };
-  const light = d => { document.querySelector('.hero').classList.toggle('isday', d); $('bd').setAttribute('aria-pressed', d); $('be').setAttribute('aria-pressed', !d); };
-  let dusk; const pickLight = d => { clearTimeout(dusk); light(d); };
-  $('bd').onclick = () => pickLight(true); $('be').onclick = () => pickLight(false);
-  // The page opens by day and turns to evening.
-  if (!still) { light(true); dusk = setTimeout(() => light(false), 2200); }
-
+  $('quick').innerHTML = [['Buy', 'properties.html?deal=Sale', 'home'], ['Rent', 'properties.html?deal=Rent', 'key'], ['Land', 'properties.html?type=Land', 'crop'], ['Commercial', 'properties.html?type=Commercial', 'office'], ['Corporate', 'corporate.html', 'plot']].map(([t, h, i]) => `<li><a href="${h}"><i>${icon(i)}</i>${t}</a></li>`).join('');
+  $('chips').innerHTML = [['home', 'Homes and villas'], ['crop', 'Land and farmhouses'], ['office', 'Commercial']].map(([i, t]) => `<li>${icon(i)}${t}</li>`).join('');
+  $('go').innerHTML = icon('search');
   $('kinds').innerHTML = TYPES.map(([v, t, i]) => `<li><a href="properties.html?type=${encodeURIComponent(v)}">${icon(i)}${t}</a></li>`).join('');
   $('cities').innerHTML = CITIES.map(([c, i]) => { const n = live().filter(x => x.city === c).length; return `<a href="properties.html?city=${c}"><img src="${src(i)}" alt="" loading="lazy"><b>${c}</b><span>${n} sample ${n === 1 ? 'property' : 'properties'}</span></a>`; }).join('');
   const rail = (id, title, sub, href, list) => {
@@ -136,9 +137,9 @@ function list() {
     found.sort(by[$('sort').value]);
     $('count').textContent = `${found.length} sample ${found.length === 1 ? 'property' : 'properties'}`;
     const n = more.filter(i => v[i]).length; $('more').textContent = n ? `More filters, ${n} on` : 'More filters';
-    $('grid').innerHTML = found.map(card).join('') || '<div class="none"><h2>No match for this search yet</h2><p>Clear the filters, or call us and tell us what you need.</p><button type="button" class="btn dk" data-clear>Clear filters</button></div>';
+    $('grid').innerHTML = found.map(card).join('') || '<div class="none"><h2>No match for this search yet</h2><p>Clear the filters, or call us and tell us what you need. Tap the heart on a property to save it.</p><button type="button" class="btn dk" data-clear>Clear filters</button></div>';
     const q = new URLSearchParams(ids.filter(i => v[i]).map(i => [i, v[i]])); q.set('sort', $('sort').value);
-    if (asMap) q.set('view', 'map'); $('grid').hidden = asMap; $('listmap').hidden = !asMap; if (asMap) showMap($('listmap'), found);
+    if (asMap) q.set('view', 'map'); if ($('fav').checked) q.set('fav', 1); $('grid').hidden = asMap; $('listmap').hidden = !asMap; if (asMap) showMap($('listmap'), found);
     try { history.replaceState(null, '', '?' + q); } catch { /* not allowed in some previews */ }
   };
   let asMap = params.get('view') === 'map';
@@ -147,6 +148,7 @@ function list() {
   const clear = () => { ids.forEach(i => $(i).value = ''); $('fav').checked = false; budgets(); draw(); };
   ids.forEach(i => { if (i === 'min') budgets(); if (params.get(i)) $(i).value = params.get(i); if ($(i).selectedIndex === -1) $(i).value = ''; });
   if (params.get('sort')) $('sort').value = params.get('sort'); if ($('sort').selectedIndex === -1) $('sort').value = 'featured';
+  const savedOnly = params.has('fav'); if (savedOnly) { $('fav').checked = true; $('filters').hidden = true; $('title').textContent = 'Saved properties'; $('fav').addEventListener('change', () => { $('filters').hidden = false; $('title').textContent = 'Search properties'; }, { once: true }); }
   if (more.some(i => $(i).value)) $('more').parentElement.open = true;
   const type = TYPES.find(t => t[0] === $('type').value), where = $('city').value;
   if (type || where) { $('title').textContent = `${type ? type[1] : 'Properties'}${where ? ' in ' + where : ''}`; document.title = `${$('title').textContent} | The Vilasta Real Estate`; }
@@ -272,7 +274,7 @@ function showMap(el, list, one) {
 function motion() {
   if (still) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.main > section, .kinds li, .info > section, .res > .grid, .con .w > *, .text > *').forEach(el => { if (el.getBoundingClientRect().top > innerHeight * .9) { el.classList.add('rv'); io.observe(el); } });
+  document.querySelectorAll('.main > section, .info > section, .res > .grid, .con .w > *, .text > *').forEach(el => { if (el.getBoundingClientRect().top > innerHeight * .9) { el.classList.add('rv'); io.observe(el); } });
 }
 
 frame();

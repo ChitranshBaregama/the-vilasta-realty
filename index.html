@@ -19,16 +19,15 @@
 </head>
 <body data-page="home">
 <main>
-<section class="hero">
-<img class="pic" src="https://images.unsplash.com/photo-1678889284769-b7dcbec1f082?auto=format&fit=crop&w=1600&q=70" srcset="https://images.unsplash.com/photo-1678889284769-b7dcbec1f082?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1678889284769-b7dcbec1f082?auto=format&fit=crop&w=1600&q=70 1600w, https://images.unsplash.com/photo-1678889284769-b7dcbec1f082?auto=format&fit=crop&w=2200&q=70 2200w" sizes="100vw" alt="Villa with a swimming pool, lit up in the evening"><img class="pic" id="day" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=70" srcset="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=70 1600w, https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2200&q=70 2200w" sizes="100vw" alt="">
-<div class="w"><h1>Find your next home in Rajasthan</h1><p>Buy, sell or rent property in Ajmer, Pushkar, Kishangarh, Beawar and Jaipur.</p>
-<div class="sw" role="group" aria-label="Show a villa by"><button type="button" id="bd" aria-pressed="false">Day</button><button type="button" id="be" aria-pressed="true">Evening</button></div>
-<form class="finder" id="finder"><div class="deal" role="group" aria-label="Buy or rent"><button type="button" data-deal="Sale" aria-pressed="true">Buy</button><button type="button" data-deal="Rent" aria-pressed="false">Rent</button><a href="sell.html">+ Sell</a></div>
-<div class="row"><label>City<select id="city"><option value="">All cities</option></select></label><label>Property type<select id="type"><option value="">All types</option></select></label><label>Area, name or property ID<input id="q" type="search" placeholder="Pushkar Road, pool, tube well"></label><button class="btn dk">Search</button></div></form></div>
-</section>
-<nav class="kinds" aria-label="Property types"><ul class="w" id="kinds"></ul></nav>
+<nav class="quick" aria-label="Quick links"><ul class="w" id="quick"></ul></nav>
+<div class="w top1"><section class="ban"><img src="https://images.unsplash.com/photo-1678889284769-b7dcbec1f082?auto=format&fit=crop&q=70&w=1600" srcset="https://images.unsplash.com/photo-1678889284769-b7dcbec1f082?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1678889284769-b7dcbec1f082?auto=format&fit=crop&q=70&w=1600 1600w" sizes="(min-width:1320px) 1260px, 96vw" alt="Villa with a swimming pool, lit up in the evening">
+<div class="say"><h1>Find your next home in Rajasthan</h1><p>Buy, sell or rent property in Ajmer, Pushkar, Kishangarh, Beawar and Jaipur.</p><ul id="chips"></ul></div></section>
+<form class="finder" id="finder"><div class="deal" role="group" aria-label="Buy or rent"><button type="button" data-deal="Sale" aria-pressed="true">Buy</button><button type="button" data-deal="Rent" aria-pressed="false">Rent</button></div>
+<div class="row"><select id="city" aria-label="City"><option value="">City</option></select><select id="type" aria-label="Property type"><option value="">Type</option></select><input id="q" type="search" aria-label="Area, name or property ID" placeholder="Area"><button class="btn" id="go" aria-label="Search"></button></div></form></div>
 <div class="w cols"><div class="main">
 <section id="featured"></section>
+<div id="contactspot"></div>
+<section><div class="top"><div><h2>Browse by type</h2></div></div><nav class="kinds" aria-label="Property types"><ul id="kinds"></ul></nav></section>
 <section id="fresh"></section>
 <section class="band"><div class="t"><h2>Selling or renting out your property?</h2><ol><li>Send the details and the price you expect.</li><li>We visit, check the papers and take photos.</li><li>We speak to each buyer first, then arrange the visit.</li></ol><a class="btn" href="sell.html">List your property</a></div><img src="https://images.unsplash.com/photo-1756706718604-ef4af3970e33?auto=format&fit=crop&w=700&q=70" alt="Modern two-storey house" loading="lazy"></section>
 <section class="corp"><div><h2>Corporate Land Solutions</h2><p>Large land parcels in Rajasthan for companies, industrial projects and developers. We source and combine parcels, and support you from the first site visit to the final transfer.</p><a class="btn" href="corporate.html">See how it works</a></div><ul><li>Bulk land acquisition</li><li>Combining smaller parcels</li><li>Title and record checks</li><li>Transfer support</li></ul></section>
