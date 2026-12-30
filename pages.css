@@ -151,3 +151,10 @@ header .w{min-height:56px}.logo>img{height:33px}header .btn{min-height:40px;padd
 .res{padding-top:12px}.res .hd{justify-content:space-between;margin-bottom:11px}.res .hd h2{font-size:17px}body:not(.fav) .res .hd label.tick{display:none}.res .hd .hdr{width:auto;gap:7px}.hdr select{width:126px;min-height:36px;padding-inline:7px}.sw2 button{min-height:36px;padding:3px 10px;font-size:13.5px}}
 .bar.find .btn{margin-top:0}
 @media(max-width:760px){.res .hd{flex-wrap:nowrap}.res .hd h2{white-space:nowrap}body.fav .res .hd{flex-wrap:wrap}}
+
+/* budget in home search, reasons to choose, corporate audience */
+@media(min-width:761px){.top1 .finder .row{grid-template-columns:1fr 1fr 1fr 1.4fr 96px}}
+@media(max-width:760px){.top1 .finder .row{grid-template-columns:repeat(6,minmax(0,1fr))}.top1 .finder .row>select{grid-column:span 2!important}.top1 .finder .row>input{grid-column:span 5!important}.top1 .finder .row :is(select,input,.btn){min-height:40px;height:40px}}
+.why ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 22px}.why li{border-top:2px solid #d9b65f;padding-top:11px;font-size:14px;color:var(--soft)}.why b{display:block;font:400 18px/1.2 var(--head);color:var(--ink);margin-bottom:4px}
+@media(max-width:1080px){.why ul{grid-template-columns:1fr 1fr}}
+.cland .am{margin:0}.cland{gap:18px}
