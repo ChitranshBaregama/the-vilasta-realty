@@ -268,6 +268,7 @@ document.addEventListener('click', async e => {
     const x = store.list.find(p => p.id === +s.dataset.share), url = pageUrl(x);
     try { if (navigator.share) await navigator.share({ title: x.name, url }); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch (err) { if (err.name !== 'AbortError') toast(url); }
   } else if (w) {
+    cbDone();
     const f = w.closest('form').elements, x = store.list.find(p => p.id === +w.closest('form').dataset.prop);
     window.open(wa(['Hello, ' + (f.name.value.trim() ? 'I am ' + f.name.value.trim() + '.' : ''), 'I want to: ' + f.want.value, x && `Property: ${x.name}, ${ref(x)}, ${pageUrl(x)}`, f.visit?.value && 'Visit date: ' + f.visit.value, details(w.closest('form'))].filter(Boolean).join('\n')), '_blank', 'noopener');
   }
@@ -279,7 +280,7 @@ document.addEventListener('submit', e => {
   const bad = !v.name.trim() ? ['name', 'Please add your name.'] : v.phone.replace(/\D/g, '').length < 10 ? ['phone', 'Please add a 10-digit mobile number.'] : v.email && !/^\S+@\S+\.\S+$/.test(v.email) ? ['email', 'Please check the email address.'] : !v.consent ? ['consent', 'Please tick the box so we may contact you.'] : null;
   if (bad) { out.textContent = bad[1]; f.elements[bad[0]].focus(); return; }
   store.enquiries.unshift({ id: Date.now(), date: new Date().toISOString(), name: v.name.trim(), phone: v.phone.trim(), email: v.email || '', want: v.want, msg: details(f), visit: v.visit || '', time: v.time || '', prop: +f.dataset.prop || 0, status: 'New', note: '', follow: '' });
-  const kept = persist(); f.reset();
+  const kept = persist(); cbDone(); f.reset();
   out.innerHTML = kept ? 'Demo: saved in this browser only, nothing was sent. See it in the <a href="admin.html#enquiries">admin demo</a>.' : 'Demo: your browser blocked saving, and nothing was sent.';
 });
 
@@ -338,20 +339,26 @@ const credits = () => { $('credits').innerHTML = [...new Map(Object.values(PHOTO
   addEventListener('scroll', () => { const y = Math.max(0, scrollY); if (Math.abs(y - last) < 8) return; h.classList.toggle('away', y > last && y > 160 && !h.querySelector('details[open]') && !h.querySelector(':focus-visible')); last = y; }, { passive: true });
   h.addEventListener('focusin', () => h.classList.remove('away')); }
 
-// ---- Call-back pop-up: once per visitor, 20 seconds into the visit, on browsing pages only ----
-// Closing it keeps it away for 7 days, sending it for 90. Add ?popup=1 to any browsing page address to see it at once.
+// ---- Call-back pop-up: comes back until the visitor sends their details, on browsing pages only ----
+// First after 20 seconds. If closed: again after 2 minutes, then after 5 more, then not for 12 hours.
+// It never opens while someone types, scrolls or looks at photos, or in the first 8 seconds on a page.
+// Any form or WhatsApp message sent stops it for good. Add ?popup=1 to an address to see it at once.
+const CB = 'vilasta-callback-2', cbRead = () => { try { return JSON.parse(localStorage.getItem(CB)) || {}; } catch { return null; } };
+const cbSave = o => { try { localStorage.setItem(CB, JSON.stringify(o)); } catch { /* storage unavailable */ } };
+const cbDone = () => cbSave({ done: 1 });
 function callback() {
-  const KEY = 'vilasta-callback', test = params.has('popup');
   if (!['home', 'list', 'property', 'about'].includes(document.body.dataset.page)) return;
-  let start;
-  try {
-    if (!test && Date.now() < +localStorage.getItem(KEY)) return;
-    start = +sessionStorage.getItem(KEY) || Date.now(); sessionStorage.setItem(KEY, start);
-  } catch { if (!test) return; start = Date.now(); }
-  const rest = days => { try { localStorage.setItem(KEY, Date.now() + days * 864e5); } catch { /* storage unavailable */ } };
-  const open = () => {
-    const busy = document.querySelector('dialog[open], .menu[open]') || document.activeElement?.matches('input, select, textarea') || document.hidden;
-    if (busy) { setTimeout(open, 4000); return; }
+  let test = params.has('popup'), start = Date.now(), calm = Date.now() + 8000;
+  try { start = +sessionStorage.getItem(CB) || start; sessionStorage.setItem(CB, start); } catch { /* storage unavailable */ }
+  const wait = ms => () => { calm = Math.max(calm, Date.now() + ms); };
+  addEventListener('scroll', wait(1500), { passive: true }); document.addEventListener('input', wait(8000)); document.addEventListener('visibilitychange', wait(8000));
+  const tick = () => {
+    const s = cbRead(), now = Date.now();
+    if (!test && (!s || s.done || now < start + 20000 || now < (s.next || 0) || now < calm)) return;
+    if (document.hidden || document.querySelector('dialog[open], .menu[open]') || document.activeElement?.matches('input, select, textarea')) return;
+    test = false; open(s?.n || 0);
+  };
+  const open = n => {
     document.body.insertAdjacentHTML('beforeend', `<dialog class="cb" aria-labelledby="cbt"><img src="img/villa-pc-s.webp" alt=""><button type="button" class="cbx" aria-label="Close">${icon('close')}</button>
 <form novalidate><h2 id="cbt" tabindex="-1" autofocus>Tell us what you are looking for</h2><p>Leave your number and our team will call you back.</p>
 <fieldset><legend>I want to</legend>${[['Buy', 'Buy a property'], ['Rent', 'Rent a property'], ['Sell', 'Sell my property']].map(([t, v], i) => `<label><input type="radio" name="want" value="${v}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</fieldset>
@@ -360,19 +367,20 @@ function callback() {
 <label class="tick full"><input name="consent" type="checkbox"><span>You may call or WhatsApp me about this. <a href="privacy.html">Privacy</a></span></label>
 <button class="btn full">Request a call</button><p class="full cbs" role="status">WhatsApp opens with your details. Press send there.</p></form></dialog>`);
     const d = document.querySelector('dialog.cb'), f = d.querySelector('form'), out = d.querySelector('.cbs');
-    d.showModal(); rest(7);
-    d.querySelector('.cbx').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => d.remove();
+    const later = () => { if (!cbRead()?.done) cbSave(n >= 2 ? { n: 0, next: Date.now() + 432e5 } : { n: n + 1, next: Date.now() + [120000, 300000][n] }); };
+    d.showModal(); later();
+    d.querySelector('.cbx').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => { later(); d.remove(); };
     f.onsubmit = e => {
       e.preventDefault(); const v = Object.fromEntries(new FormData(f)), n = v.phone.replace(/\D/g, '').replace(/^(0|91)(?=\d{10}$)/, '');
       const bad = !v.name.trim() ? ['name', 'Please add your name.'] : !/^[6-9]\d{9}$/.test(n) ? ['phone', 'Please check the mobile number. It should have 10 digits.'] : !v.consent ? ['consent', 'Please tick the box so we may contact you.'] : null;
       if (bad) { out.textContent = bad[1]; out.classList.add('bad'); f.elements[bad[0]].focus(); return; }
-      store.enquiries.unshift({ id: Date.now(), date: new Date().toISOString(), name: v.name.trim(), phone: n, email: '', want: v.want, msg: `City: ${v.city}\nFrom the call-back pop-up`, visit: '', time: '', prop: 0, status: 'New', note: '', follow: '' }); persist(); rest(90);
+      store.enquiries.unshift({ id: Date.now(), date: new Date().toISOString(), name: v.name.trim(), phone: n, email: '', want: v.want, msg: `City: ${v.city}\nFrom the call-back pop-up`, visit: '', time: '', prop: 0, status: 'New', note: '', follow: '' }); persist(); cbDone();
       const url = wa(`Hello, I am ${v.name.trim()}.\nPlease call me back on ${n}.\nI want to: ${v.want}\nCity: ${v.city}`);
       f.innerHTML = `<h2 id="cbt" tabindex="-1">Almost done</h2><p class="full">Press send in WhatsApp so that our team gets your number.</p><a class="btn full" href="${esc(url)}" target="_blank" rel="noopener">${icon('chat')}Open WhatsApp</a>`;
       f.querySelector('h2').focus(); window.open(url, '_blank', 'noopener');
     };
   };
-  setTimeout(open, test ? 300 : Math.max(3000, start + 20000 - Date.now()));
+  setInterval(tick, 1000);
 }
 
 ({ home, list, property, credits, sell, corporate, contact })[document.body.dataset.page]?.();
