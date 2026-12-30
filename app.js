@@ -102,6 +102,14 @@ function autoScroll(r, btn, title) {
   }, 400);
 }
 
+function slider(sec, title) {
+  const r = sec.querySelector('.rail'), [a, b, c] = sec.querySelectorAll('.arr button');
+  const sync = () => { a.disabled = r.scrollLeft < 5; b.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 5; };
+  a.onclick = () => r.scrollBy({ left: -r.clientWidth * .9, behavior: 'smooth' }); b.onclick = () => r.scrollBy({ left: r.clientWidth * .9, behavior: 'smooth' });
+  r.onscroll = sync; new ResizeObserver(sync).observe(r); sync();
+  autoScroll(r, c, title);
+}
+
 function home() {
   options($('city'), cityNames()); typeOptions($('type'));
   let deal = 'Sale';
@@ -118,16 +126,15 @@ function home() {
   $('quick').innerHTML = [['Buy', 'properties.html?deal=Sale', 'home'], ['Rent', 'properties.html?deal=Rent', 'key'], ['Land', 'properties.html?type=Land', 'crop'], ['Commercial', 'properties.html?type=Commercial', 'office'], ['Corporate', 'corporate.html', 'plot']].map(([t, h, i]) => `<li><a href="${h}"><i>${icon(i)}</i>${t}</a></li>`).join('');
   $('chips').innerHTML = [['home', 'Homes and villas'], ['crop', 'Land and farmhouses'], ['office', 'Commercial']].map(([i, t]) => `<li>${icon(i)}${t}</li>`).join('');
   $('go').innerHTML = icon('search');
-  $('kinds').innerHTML = TYPES.map(([v, t, i]) => `<li><a href="properties.html?type=${encodeURIComponent(v)}">${icon(i)}${t}</a></li>`).join('');
   $('cities').innerHTML = CITIES.map(([c, i]) => { const n = live().filter(x => x.city === c).length; return `<a href="properties.html?city=${c}"><img src="${src(i)}" alt="" loading="lazy"><b>${c}</b><span>${n} sample ${n === 1 ? 'property' : 'properties'}</span></a>`; }).join('');
+  const arrows = title => `<div class="arr"><button type="button" aria-label="Previous: ${title}">${icon('left')}</button><button type="button" aria-label="Next: ${title}">${icon('right')}</button><button type="button" class="auto"></button></div>`;
+  const PICS = { Farmhouse: 'farm', 'Agricultural land': 'agri' };
+  $('types').innerHTML = `<div class="top"><div><h2>Browse by type</h2></div>${arrows('Browse by type')}</div><ul class="rail">${TYPES.map(([v, t]) => { const n = live().filter(x => x.type === v).length; return `<li><a href="properties.html?type=${encodeURIComponent(v)}"><img src="${src(PICS[v] || v.toLowerCase(), 420)}" alt="" loading="lazy"><b>${t}</b><span>${n} sample${n === 1 ? '' : 's'}</span></a></li>`; }).join('')}</ul>`;
+  slider($('types'), 'Browse by type');
   const rail = (id, title, sub, href, list) => {
     if (!list.length) { $(id).remove(); return; }
-    $(id).innerHTML = `<div class="top"><div><h2>${title}</h2><p>${sub}</p></div><a href="${href}">See all</a><div class="arr"><button type="button" aria-label="Previous: ${title}">${icon('left')}</button><button type="button" aria-label="Next: ${title}">${icon('right')}</button><button type="button" class="auto" aria-label="Pause moving: ${title}">${icon('pause')}</button></div></div><div class="rail">${list.map(card).join('')}</div>`;
-    const r = $(id).querySelector('.rail'), [a, b, c] = $(id).querySelectorAll('.arr button');
-    const sync = () => { a.disabled = r.scrollLeft < 5; b.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 5; };
-    a.onclick = () => r.scrollBy({ left: -r.clientWidth * .9, behavior: 'smooth' }); b.onclick = () => r.scrollBy({ left: r.clientWidth * .9, behavior: 'smooth' });
-    r.onscroll = sync; new ResizeObserver(sync).observe(r); sync();
-    autoScroll(r, c, title);
+    $(id).innerHTML = `<div class="top"><div><h2>${title}</h2><p>${sub}</p></div><a href="${href}">See all</a>${arrows(title)}</div><div class="rail">${list.map(card).join('')}</div>`;
+    slider($(id), title);
   };
   const all = live().sort(newest);
   rail('featured', 'Featured properties', 'Chosen by our team', 'properties.html?sort=featured', all.filter(x => x.featured).sort((a, b) => (groupOf(b.type) === 'Homes') - (groupOf(a.type) === 'Homes')));

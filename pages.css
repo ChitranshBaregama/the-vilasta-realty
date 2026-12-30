@@ -129,3 +129,12 @@ header .w{min-height:56px}.logo>img{height:33px}header .btn{min-height:40px;padd
 @media(min-width:761px){.ban{background:#14242e}.ban img{left:auto;right:0;width:70%;object-position:50% 78%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 38%);mask-image:linear-gradient(90deg,#0000,#000 38%)}.ban::after{background:linear-gradient(90deg,#14242e 28%,#14242e00 60%)}}
 @media(max-width:760px){.ban .say{max-width:47%}}
 .card .tags span:nth-child(2):nth-last-child(2){display:none}
+
+/* property types: one sliding row of pictures */
+.types{padding-top:26px}.types ul{list-style:none;margin:-4px -4px 0;padding:4px 4px 18px}.types .rail{grid-auto-columns:176px;gap:13px}.types li{display:grid}
+.types a:not(.x){position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;height:122px;border-radius:12px;padding:10px 12px;color:#fff;text-decoration:none;background:var(--ink);box-shadow:var(--lift);border:1px solid #e3c98b80;transition:transform .3s,box-shadow .3s}.types img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.types a::after{content:"";position:absolute;inset:25% 0 0;z-index:-1;background:linear-gradient(#0c1f2b00,#0c1f2be8)}.types b{font:400 18px/1.15 var(--head)}.types span{font-size:12.5px}.types a:hover{transform:translateY(-3px);box-shadow:0 16px 26px -14px #10262f99}
+.cols{padding-top:22px}
+/* desktop: search sits in the top band, menu uses the whole header */
+@media(min-width:761px){.quick{display:none}.top1 .finder{order:-1;display:grid;grid-template-columns:210px minmax(0,1fr);align-items:center}.top1 .deal{border:0;padding-left:10px;gap:6px}.top1 .deal button{border:0;border-radius:8px;min-height:44px}.top1 .deal [aria-pressed=true]{background:var(--rose);color:var(--ink)}.top1 .finder .row{grid-template-columns:1fr 1fr 1.7fr 110px}.top1{padding-top:16px}}
+@media(min-width:1181px){.logo{margin-right:0}nav.main{margin-inline:auto;gap:clamp(20px,2.3vw,42px)}}
+@media(max-width:760px){.types{padding-top:20px}.types .rail{grid-auto-columns:124px;gap:10px}.types a:not(.x){height:92px;padding:8px 9px;border-radius:10px}.types b{font-size:15px}.types span{font-size:11.5px}}
