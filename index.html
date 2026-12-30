@@ -14,19 +14,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="img/mark.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Federo&display=swap">
-<link rel="stylesheet" href="style.css?v=1230k">
-<link rel="stylesheet" href="pages.css?v=1230k">
+<link rel="stylesheet" href="style.css?v=1230m">
+<link rel="stylesheet" href="pages.css?v=1230m">
 </head>
 <body data-page="home">
 <main>
 <nav class="quick" aria-label="Quick links"><ul class="w" id="quick"></ul></nav>
-<div class="top1"><section class="ban" id="hero"><div class="slides" id="slides"><noscript><img src="img/hero-pc.jpg" alt="Lit apartment towers beside the water at dusk"></noscript></div>
+<div class="top1"><section class="ban" id="hero"><div class="slides" id="slides"><noscript><img src="img/night-pc-s.webp" alt="Apartment towers at night beside the water"></noscript></div>
 <script>
-// Front pictures. India time decides which one opens first: the evening picture by day, the night one from 6:30 pm to 6:30 am.
+// Front pictures, in the order they slide.
 (function () {
-  var t = (Date.now() / 60000 + 330) % 1440, night = t >= 1110 || t < 390;
-  var evening = ['hero', 'Lit apartment towers beside the water at dusk'], towers = ['night', 'Apartment towers at night with the moon, cars on the road and people by the water'], villa = ['villa', 'Villa with a pool at night, guests on the terrace and a car on the drive'];
-  document.getElementById('slides').innerHTML = (night ? [towers, villa, evening] : [evening, villa, towers]).map(function (s, i) {
+  var towers = ['night', 'Apartment towers at night with the moon, cars on the road and people by the water'], villa = ['villa', 'Villa with a pool at night, guests on the terrace and a car on the drive'];
+  document.getElementById('slides').innerHTML = [towers, villa].map(function (s, i) {
     return '<picture><source media="(max-width:760px)" srcset="img/' + s[0] + '-phone-s.webp 800w, img/' + s[0] + '-phone.webp 1260w" sizes="100vw"><img src="img/' + s[0] + '-pc-s.webp" srcset="img/' + s[0] + '-pc-s.webp 1600w, img/' + s[0] + '-pc.webp 2880w" sizes="100vw" width="2880" height="1440" alt="' + s[1] + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '></picture>';
   }).join('');
 })();
@@ -49,7 +48,7 @@
 </div>
 <aside class="side" id="enquire"><img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=700&q=70" alt=""><div class="p"><h2>Tell us what you need</h2></div></aside></div>
 </main>
-<script src="data.js?v=1230k"></script>
-<script src="app.js?v=1230k"></script>
+<script src="data.js?v=1230m"></script>
+<script src="app.js?v=1230m"></script>
 </body>
 </html>
