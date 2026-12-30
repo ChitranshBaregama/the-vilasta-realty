@@ -50,7 +50,7 @@ const formEnd = b => `<label class="full">Anything else<textarea name="msg" rows
 <div class="full go"><button class="btn dk">${b}</button><button type="button" class="btn ghost" data-wa>${icon('chat')}Send on WhatsApp</button></div><p role="status" class="full"></p></form>`;
 function sell() {
   $('form').innerHTML = `<form class="enq big" novalidate><label>I want to<select name="want"><option>Sell my property</option><option>Rent out my property</option></select></label>${pick('Type', 'Property type', TYPES.map(t => t[0]))}
-${pick('City', 'City', [...CITIES.map(c => c[0]), 'Other'])}${field('Area', 'Area or village')}${field('Size', 'Size, with unit', 'placeholder="200 sq yd or 5 bigha"')}${field('Price', 'Price you expect', 'placeholder="65 lakh"')}${formEnd('Send property details')}`;
+${pick('City', 'City', CITIES.map(c => c[0]))}${field('Area', 'Area or village')}${field('Size', 'Size, with unit', 'placeholder="200 sq yd or 5 bigha"')}${field('Price', 'Price you expect', 'placeholder="65 lakh"')}${formEnd('Send property details')}`;
 }
 function corporate() {
   $('form').innerHTML = `<form class="enq big" novalidate><input type="hidden" name="want" value="Corporate land requirement">${field('Company', 'Company name', 'autocomplete="organization"')}${pick('Purpose', 'Land needed for', ['Industry or factory', 'Warehouse or logistics', 'Solar or energy', 'Township or housing', 'Hotel or resort', 'Other'])}

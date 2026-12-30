@@ -82,3 +82,10 @@ header .btn{display:inline-flex;min-height:44px;padding:6px 13px;font-size:15px;
 .top1 .finder .row{grid-template-columns:1fr 1fr .95fr 50px;gap:7px;padding:12px}.top1 .finder .row>*{grid-column:auto!important}.top1 .finder :is(select,input){padding:8px 6px;font-size:16px;text-overflow:ellipsis}
 .cols{padding-top:30px}.kinds ul{padding:6px}}
 @media(max-width:380px){.top1 .finder .row{grid-template-columns:1fr 1fr}.top1 .finder .row .btn{min-height:48px}}
+
+/* photos: show more of each picture, no zoom on hover */
+.card .ph{aspect-ratio:3/2}.card:hover .ph img,.cities a:hover img{transform:none}
+.prop .shot img{aspect-ratio:3/2}.cities a{min-height:170px}.side>img{aspect-ratio:3/2}.band img{min-height:210px}
+/* flats banner */
+.ban{min-height:clamp(250px,37vw,490px);background:#5d6879}.ban img{object-position:60% 82%}.ban::after{background:linear-gradient(90deg,#0c1f2be0 0,#0c1f2b99 34%,#0c1f2b00 62%)}.ban .say{max-width:560px}
+@media(max-width:760px){.ban{min-height:252px}.ban img{object-position:38% 100%}.ban::after{background:linear-gradient(90deg,#0c1f2bf0 0,#0c1f2ba6 40%,#0c1f2b00 66%)}.ban .say{padding:18px 0 18px 18px;max-width:51%}.ban h1{font-size:25px}.ban p{font-size:14px;line-height:1.45;margin-top:10px}.ban ul{display:none}.cities a{min-height:135px}}
