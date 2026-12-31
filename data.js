@@ -18,7 +18,7 @@ const SAMPLES = [
   { id: 13, type: 'Office', deal: 'Rent', city: 'Jaipur', area: 'Malviya Nagar', price: 60000, name: 'Office floor with parking', size: '1,200 sq ft', sqft: 1200, bath: 2, furnishing: 'Semi-furnished', floor: '3 of 7', parking: 'Yes', amenities: ['Lift', 'Parking', 'Power backup'], imgs: ['office', 'office2'], added: '2026-12-19', ...HOME },
   { id: 14, type: 'Warehouse', deal: 'Rent', city: 'Kishangarh', area: 'Makrana Road', price: 110000, name: 'Warehouse with large shutter door', size: '8,000 sq ft', sqft: 8000, floor: 'Ground', road: '60 ft road', power: 'Yes', parking: 'Yes', amenities: ['Truck access', 'Large shutter'], imgs: ['warehouse', 'warehouse2'], added: '2026-12-10', ...HOME },
   { id: 15, type: 'Hotel', deal: 'Sale', city: 'Pushkar', area: 'Motisar Road', price: 6.5 * CR, name: 'Hotel with pool', size: '36 rooms', sqft: 24000, furnishing: 'Furnished', parking: 'Yes', amenities: ['Pool', 'Parking', 'Lift', 'Power backup'], imgs: ['hotel'], featured: true, added: '2026-12-17', ...HOME },
-].map(x => ({ status: 'Live', desc: `Sample description. The live site will describe this ${x.type.toLowerCase()}, its condition and what is nearby in ${x.area}, ${x.city}.`, ...x }));
+].map(x => ({ status: 'Live', sample: true, desc: `Sample description. The live site will describe this ${x.type.toLowerCase()}, its condition and what is nearby in ${x.area}, ${x.city}.`, ...x }));
 
 // value, label, icon, group
 const TYPES = [
@@ -30,10 +30,28 @@ const GROUPS = { Homes: 'All homes', Land: 'All land and farmhouses', Commercial
 const STATUSES = ['Live', 'Hidden', 'Sold', 'Rented'];
 const LEAD = ['New', 'Contacted', 'Interested', 'Visit planned', 'Visit done', 'Negotiation', 'Converted', 'Lost'];
 
-const KEY = 'vilasta-demo-3';
-const store = { list: SAMPLES, enquiries: [] };
+// Everything below can be changed in the admin panel. These are the starting values.
+const SITE = {
+  people: [{ name: 'Sarwar Khaan', phone: '918005819783' }, { name: 'Sajid Khan', phone: '918824016640' }], // Website WhatsApp messages go to the first one.
+  email: 'info@thevilasta.com', address: 'Budha Pushkar, Jollywood, Nearby On Road',
+  map: 'https://www.google.com/maps/search/?api=1&query=26.508896,74.593827', instagram: '', facebook: '', youtube: '',
+  cities: [{ name: 'Ajmer', img: 'ajmer' }, { name: 'Pushkar', img: 'villa2' }, { name: 'Kishangarh', img: 'warehouse2' }, { name: 'Beawar', img: 'agri2' }, { name: 'Jaipur', img: 'jaipur' }],
+  slides: [{ pc: 'night', ph: '', alt: 'Apartment towers at night with the moon, cars on the road and people by the water', on: true, art: true }, { pc: 'villa', ph: '', alt: 'Villa with a pool at night, guests on the terrace and a car on the drive', on: true, art: true }],
+  seconds: 6,
+  off: [], titles: {}, text: {},
+  pop: { on: true, title: 'Tell us what you are looking for', text: 'Leave your number and our team will call you back.', first: 20, gap: 2, gap2: 5, times: 3, rest: 12 },
+};
+// Home page sections: id, name, and for property rows the line under the heading.
+const SECTIONS = [['types', 'Browse by type'], ['featured', 'Featured properties', 'Chosen by our team'], ['fresh', 'Newly added', 'The latest homes, land and commercial property'], ['s-sell', 'Selling or renting out'], ['s-corp', 'Corporate Land Solutions'],
+  ['land', 'Land and farmhouses', 'Agricultural land, farmhouses and plots'], ['rent', 'Properties for rent', 'Homes, shops, offices and warehouses'], ['commercial', 'Commercial property', 'Shops, offices, warehouses and hotels'], ['s-map', 'Explore on the map'], ['s-why', 'Why The Vilasta'], ['s-cities', 'Search by city']];
+const KEY = 'vilasta-demo-4';
+// Three made-up enquiries, so the admin demo is not empty.
+const TRY = [['Sample visitor 1', 'Buy a property', 'City: Jaipur', 'Pop-up', 'New', 1], ['Sample owner 2', 'Sell my property', 'Type: Plot\nCity: Ajmer\nSize: 200 sq yd\nPrice: 32 lakh', 'Sell page', 'Contacted', 0], ['Sample visitor 3', 'Visit this property', 'I can visit on Sunday', 'Property page', 'Visit planned', 2]]
+  .map(([name, want, msg, from, status, prop], i) => ({ id: i + 1, date: new Date(Date.now() - (i + 1) * 5e7).toISOString(), name, phone: '0000000000', email: '', want, msg, from, status, prop, visit: '', time: '', note: '', follow: '', sample: true }));
+const store = { list: SAMPLES, enquiries: TRY, site: {} };
 try { Object.assign(store, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { /* storage unavailable */ }
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch { return false; } };
+const site = { ...SITE, ...store.site, pop: { ...SITE.pop, ...store.site?.pop } };
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -55,7 +73,7 @@ const PHOTOS = {
   bed: ['1562438668-bcf0ca6578f0', 'iwood', 'iwood', 'room'], kitchen: ['1556911220-bff31c812dba', 'Jason Briscoe', 'jsnbrsc', 'room'],
   ajmer: ['1603195586852-f6beb37b36eb', 'Sikandar Ali', 'sikandar_photographer06', 'farm'], jaipur: ['1603262110263-fb0112e7cc33', 'Dexter Fernandes', 'bleachedhuman', 'house'],
 };
-const src = (i, w = 700) => /^data:image\/jpeg;base64,/.test(i) ? i : PHOTOS[i] ? `https://images.unsplash.com/photo-${PHOTOS[i][0]}?auto=format&fit=crop&w=${w}&q=70` : `img/${encodeURIComponent(i)}.jpg`;
+const src = (i, w = 700) => /^data:image\/jpeg;base64,[\w+/=]+$/.test(i) ? i : PHOTOS[i] ? `https://images.unsplash.com/photo-${PHOTOS[i][0]}?auto=format&fit=crop&w=${w}&q=70` : `img/${encodeURIComponent(i)}.jpg`;
 // If a photo cannot load, show the local 3D picture instead.
 document.addEventListener('error', e => {
   const t = e.target; if (t.tagName !== 'IMG' || t.dataset.fell) return;
@@ -70,7 +88,18 @@ const AREAS = {
   'Kishangarh': [26.5740, 74.8580], 'Kishangarh|Madanganj': [26.5830, 74.8630], 'Kishangarh|Makrana Road': [26.6000, 74.8450],
   'Beawar': [26.1010, 74.3200], 'Beawar|Ajmer Road': [26.1150, 74.3350], 'Beawar|Masuda Road': [26.0900, 74.3500],
 };
-const place = x => { const p = AREAS[x.city + '|' + x.area] || AREAS[x.city]; return p && [p[0] + ((x.id * 37) % 11 - 5) * .0009, p[1] + ((x.id * 53) % 11 - 5) * .0009]; };
+const place = x => { const own = /^\s*(-?\d+\.?\d*)\s*,\s*(-?\d+\.?\d*)\s*$/.exec(x.pos || ''); if (own) return [+own[1], +own[2]]; const p = AREAS[x.city + '|' + x.area] || AREAS[x.city]; return p && [p[0] + ((x.id * 37) % 11 - 5) * .0009, p[1] + ((x.id * 53) % 11 - 5) * .0009]; };
 const cover = x => src(x.imgs?.[0] || 'plot');
 const groupOf = type => (TYPES.find(t => t[0] === type) || TYPES[0])[3];
+const tel = p => '+' + p.slice(0, 2) + ' ' + p.slice(2, 7) + ' ' + p.slice(7);
+const link = u => /^https:\/\/[^\s"'<>]+$/.test(u || '') ? esc(u) : '';
+// 'sample' wording is used only while every property shown is a sample.
+const count = (list, one = 'property', many = 'properties') => { const s = list.length && list.every(x => x.sample); return s ? `${list.length} sample${one ? ' ' + (list.length === 1 ? one : many) : list.length === 1 ? '' : 's'}` : `${list.length} ${list.length === 1 ? one || 'property' : many || 'properties'}`; };
+// Front pictures: the two built-in ones come in four sizes, uploaded ones in one or two.
+const slidePic = (s, i = 0) => {
+  const at = `width="2880" height="1440" alt="${esc(s.alt)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}`;
+  return ['night', 'villa'].includes(s.pc) ? `<picture><source media="(max-width:760px)" srcset="${s.ph ? src(s.ph) : `img/${s.pc}-phone-s.webp 800w, img/${s.pc}-phone.webp 1260w`}" sizes="100vw"><img src="img/${s.pc}-pc-s.webp" srcset="img/${s.pc}-pc-s.webp 1600w, img/${s.pc}-pc.webp 2880w" sizes="100vw" ${at}></picture>`
+    : `<picture>${s.ph ? `<source media="(max-width:760px)" srcset="${src(s.ph)}">` : ''}<img src="${src(s.pc)}" ${at}></picture>`;
+};
+const slidesOn = () => { const on = site.slides.filter(s => s.on); return on.length ? on : SITE.slides.slice(0, 1); };
 const live = () => store.list.filter(x => x.status === 'Live');

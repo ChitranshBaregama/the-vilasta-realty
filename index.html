@@ -14,41 +14,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="img/mark.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Federo&display=swap">
-<link rel="stylesheet" href="style.css?v=1230q">
-<link rel="stylesheet" href="pages.css?v=1230q">
+<link rel="stylesheet" href="style.css?v=1231a">
+<link rel="stylesheet" href="pages.css?v=1231a">
 </head>
 <body data-page="home">
 <main>
 <nav class="quick" aria-label="Quick links"><ul class="w" id="quick"></ul></nav>
 <div class="top1"><section class="ban" id="hero"><div class="slides" id="slides"><noscript><img src="img/night-pc-s.webp" alt="Apartment towers at night beside the water"></noscript></div>
-<script>
-// Front pictures, in the order they slide.
-(function () {
-  var towers = ['night', 'Apartment towers at night with the moon, cars on the road and people by the water'], villa = ['villa', 'Villa with a pool at night, guests on the terrace and a car on the drive'];
-  document.getElementById('slides').innerHTML = [towers, villa].map(function (s, i) {
-    return '<picture><source media="(max-width:760px)" srcset="img/' + s[0] + '-phone-s.webp 800w, img/' + s[0] + '-phone.webp 1260w" sizes="100vw"><img src="img/' + s[0] + '-pc-s.webp" srcset="img/' + s[0] + '-pc-s.webp 1600w, img/' + s[0] + '-pc.webp 2880w" sizes="100vw" width="2880" height="1440" alt="' + s[1] + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '></picture>';
-  }).join('');
-})();
-</script>
-<div class="say"><h1>Find your next home in Rajasthan</h1><p>Buy, sell or rent property in Ajmer, Pushkar, Kishangarh, Beawar and Jaipur.</p></div><div class="spots" id="spots"></div></section>
+<script src="data.js?v=1231a"></script>
+<script>document.getElementById('slides').innerHTML = slidesOn().map(slidePic).join('');</script>
+<div class="say"><h1 data-t="index-1">Find your next home in Rajasthan</h1><p data-t="index-2">Buy, sell or rent property in Ajmer, Pushkar, Kishangarh, Beawar and Jaipur.</p></div><div class="spots" id="spots"></div></section>
 <form class="finder" id="finder"><div class="deal" role="group" aria-label="Buy or rent"><button type="button" data-deal="Sale" aria-pressed="true">Buy</button><button type="button" data-deal="Rent" aria-pressed="false">Rent</button></div>
 <div class="row"><select id="city" aria-label="City"><option value="">City</option></select><select id="type" aria-label="Property type"><option value="">Type</option></select><select id="max" aria-label="Budget"></select><input id="q" type="search" aria-label="Area, name or property ID" placeholder="Area"><button class="btn" id="go" aria-label="Search"></button></div></form></div>
 <section class="w types" id="types"></section>
 <div class="w cols"><div class="main">
 <section id="featured"></section>
 <section id="fresh"></section>
-<section class="band"><div class="t"><h2>Selling or renting out your property?</h2><ol><li>Send the details and the price you expect.</li><li>We visit, check the papers and take photos.</li><li>We speak to each buyer first, then arrange the visit.</li></ol><a class="btn" href="sell.html">List your property</a></div><img src="https://images.unsplash.com/photo-1756706718604-ef4af3970e33?auto=format&fit=crop&w=700&q=70" alt="Modern two-storey house" loading="lazy"></section>
-<section class="corp"><div><h2>Corporate Land Solutions</h2><p>Large land parcels in Rajasthan for companies, industrial projects and developers. We source and combine parcels, and support you from the first site visit to the final transfer.</p><a class="btn" href="corporate.html">See how it works</a></div><ul><li>Bulk land acquisition</li><li>Combining smaller parcels</li><li>Title and record checks</li><li>Transfer support</li></ul></section>
+<section class="band" id="s-sell"><div class="t"><h2 data-t="index-3">Selling or renting out your property?</h2><ol><li data-t="index-4">Send the details and the price you expect.</li><li data-t="index-5">We visit, check the papers and take photos.</li><li data-t="index-6">We speak to each buyer first, then arrange the visit.</li></ol><a class="btn" href="sell.html">List your property</a></div><img src="https://images.unsplash.com/photo-1756706718604-ef4af3970e33?auto=format&fit=crop&w=700&q=70" alt="Modern two-storey house" loading="lazy"></section>
+<section class="corp" id="s-corp"><div><h2 data-t="index-7">Corporate Land Solutions</h2><p data-t="index-8">Large land parcels in Rajasthan for companies, industrial projects and developers. We source and combine parcels, and support you from the first site visit to the final transfer.</p><a class="btn" href="corporate.html">See how it works</a></div><ul><li data-t="index-9">Bulk land acquisition</li><li data-t="index-10">Combining smaller parcels</li><li data-t="index-11">Title and record checks</li><li data-t="index-12">Transfer support</li></ul></section>
 <section id="land"></section>
 <section id="rent"></section>
 <section id="commercial"></section>
-<section><div class="top"><div><h2>Explore on the map</h2><p>Sample properties and rough positions</p></div><a href="properties.html?view=map">Open the full map</a></div><div class="map" id="homemap" role="region" aria-label="Map of sample properties"></div></section>
-<section class="why"><h2>Why The Vilasta</h2><ul><li><b>Local team</b>We work in Ajmer, Pushkar, Kishangarh, Beawar and Jaipur.</li><li><b>Papers looked at first</b>We visit the property and ask for its papers before we list it.</li><li><b>One contact</b>Speak directly to Sarwar or Sajid from the first call.</li><li><b>Every kind of property</b>Homes, land, shops, offices and large corporate land.</li></ul></section>
-<section><div class="top"><div><h2>Search by city</h2></div></div><div class="cities" id="cities"></div></section>
+<section id="s-map"><div class="top"><div><h2 data-t="index-13">Explore on the map</h2><p data-t="index-14">The pins show the area, not the exact address.</p></div><a href="properties.html?view=map">Open the full map</a></div><div class="map" id="homemap" role="region" aria-label="Map of sample properties"></div></section>
+<section class="why" id="s-why"><h2 data-t="index-15">Why The Vilasta</h2><ul><li><b data-t="index-16">Local team</b><span data-t="index-17">We work in Ajmer, Pushkar, Kishangarh, Beawar and Jaipur.</span></li><li><b data-t="index-18">Papers looked at first</b><span data-t="index-19">We visit the property and ask for its papers before we list it.</span></li><li><b data-t="index-20">One contact</b><span data-t="index-21">Speak directly to Sarwar or Sajid from the first call.</span></li><li><b data-t="index-22">Every kind of property</b><span data-t="index-23">Homes, land, shops, offices and large corporate land.</span></li></ul></section>
+<section id="s-cities"><div class="top"><div><h2 data-t="index-24">Search by city</h2></div></div><div class="cities" id="cities"></div></section>
 </div>
-<aside class="side" id="enquire"><img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=700&q=70" alt=""><div class="p"><h2>Tell us what you need</h2></div></aside></div>
+<aside class="side" id="enquire"><img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=700&q=70" alt=""><div class="p"><h2 data-t="index-25">Tell us what you need</h2></div></aside></div>
 </main>
-<script src="data.js?v=1230q"></script>
-<script src="app.js?v=1230q"></script>
+<script src="app.js?v=1231a"></script>
 </body>
 </html>

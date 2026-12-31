@@ -198,3 +198,5 @@ header{transition:transform .28s ease}header.away{transform:translateY(-105%)}
 .cbx{position:absolute;z-index:1;top:12px;right:12px;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--mist);color:var(--ink);display:grid;place-items:center}.cbx svg{width:20px;height:20px}
 @media(max-width:760px){.cb{width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92dvh}.cb[open]{display:block}.cb>img{display:none}.cb form{padding:20px 16px calc(16px + env(safe-area-inset-bottom));gap:11px}.cb h2{font-size:23px}}
 @media(prefers-reduced-motion:no-preference){.cb[open]{animation:cb .28s ease}@keyframes cb{from{opacity:0;transform:translateY(24px)}}}
+/* text added for the admin: list items with a bold first line, and social links */
+.why li>span,.steps li>span{display:block}.soc{display:flex;gap:14px}.soc a{color:inherit}
